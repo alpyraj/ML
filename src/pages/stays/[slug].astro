@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Faq from '../../components/Faq.astro';
 import StayCard from '../../components/StayCard.astro';
 import { properties, type Property } from '../../data/properties';
 import { site } from '../../data/site';
@@ -132,8 +131,6 @@ const facts = [
       </aside>
     </div>
   </article>
-
-  <Faq items={site.faq} />
 
   {others.length > 0 && (
     <section class="section others" aria-labelledby="others-title">
