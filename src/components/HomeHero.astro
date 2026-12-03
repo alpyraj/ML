@@ -1,7 +1,8 @@
 ---
 import { properties } from '../data/properties';
 import { site } from '../data/site';
-import '@fontsource/young-serif/400.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 
 const cassia = properties[0];
 const pick = (match: string, room: string) => {
@@ -143,20 +144,23 @@ const slides = [
   }
 
   .hero-title { display: contents; color: inherit; }
+  /* Refined wordmark: light Cormorant in widely spaced capitals, echoing the
+     logo, with "Living" set in italic. */
   .word {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.06em;
-    font-family: 'Young Serif', var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.4rem, 12.3vw, 15rem);
-    line-height: 0.9;
-    letter-spacing: -0.01em;
+    padding-bottom: 0.08em;
+    font-family: 'Cormorant Garamond Variable', var(--font-display);
+    font-weight: 300;
+    font-variation-settings: normal;
+    font-size: clamp(2.2rem, 8.4vw, 10rem);
+    line-height: 1;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-on-dark);
   }
   .word > span { display: inline-block; }
-  .word em { font-style: normal; }
+  .word em { font-style: italic; text-transform: none; letter-spacing: 0.01em; }
   .word--top { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
   .word--bottom { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
 
@@ -233,7 +237,7 @@ const slides = [
   @media (max-width: 760px) {
     .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; padding-top: 6.5rem; }
     .hero-copy { grid-column: 1; align-self: end; }
-    .word { font-size: 12.2vw; }
+    .word { font-size: 11.2vw; letter-spacing: 0.1em; }
   }
   @media (prefers-reduced-motion: reduce) {
     .slide { transition: none; transform: none; }
