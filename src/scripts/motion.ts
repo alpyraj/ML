@@ -52,8 +52,8 @@ function revealBlocks() {
   });
 }
 
-/** Home hero: the photo eases in, the split wordmark rises from behind its
- *  mask, and on scroll the two words drift apart as the photo sinks away. */
+/** Home hero: the scene opens out, the wordmark rises from behind its mask,
+ *  and on scroll the two words drift apart as the scene sinks away. */
 function hero() {
   const heroEl = document.querySelector('[data-hero]');
   if (!heroEl) return;
@@ -62,17 +62,6 @@ function hero() {
     .from('[data-hero-media] .slide.is-active', { scale: 1.3, duration: 2.6 }, 0)
     .from('[data-hero-rise]', { yPercent: 105, duration: 1.4, stagger: 0.14 }, 0.2)
     .from('[data-hero-fade]', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.8);
-
-  // The wavy rust line starts as a short stroke on load, then draws itself
-  // across the photo as the visitor scrolls (like the guest-section line).
-  heroEl.querySelectorAll<SVGPathElement>('[data-hero-draw]').forEach((wave) => {
-    const length = wave.getTotalLength();
-    gsap.set(wave, { strokeDasharray: length, strokeDashoffset: length });
-    gsap.to(wave, { strokeDashoffset: length * 0.85, duration: 1.4, ease: 'power2.out', delay: 0.8 });
-    gsap.timeline({ scrollTrigger: { trigger: heroEl, start: 'top top', end: '40% top', scrub: 0.6 } })
-      .fromTo(wave, { strokeDashoffset: length * 0.85 }, { strokeDashoffset: 0, ease: 'none', immediateRender: false }, 0)
-      .to(wave, { yPercent: -6, ease: 'none' }, 0);
-  });
 
   gsap.timeline({ scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true } })
     .to('[data-hero-word="left"]', { xPercent: -18, ease: 'none' }, 0)

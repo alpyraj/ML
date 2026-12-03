@@ -1,47 +1,23 @@
 ---
-import { properties } from '../data/properties';
 import { site } from '../data/site';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-
-const cassia = properties[0];
-const pick = (match: string, room: string) => {
-  const photo = cassia.gallery.find((p) => p.src.includes(match)) ?? cassia.gallery[0];
-  return { ...photo, caption: `${cassia.name} N°${cassia.number}`, room };
-};
-const slides = [
-  pick('livingroom', 'Living room'),
-  pick('bedroom2', 'Bedroom'),
-  pick('dining', 'Dining area'),
-  pick('tvunit', 'Lounge'),
-];
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero-media" data-hero-media>
-    {slides.map((s, i) => (
-      <img
-        src={s.src}
-        alt=""
-        width={s.width}
-        height={s.height}
-        class:list={['slide', { 'is-active': i === 0 }]}
-        fetchpriority={i === 0 ? 'high' : undefined}
-        loading={i === 0 ? 'eager' : 'lazy'}
-        decoding="async"
-        data-slide={i}
-        data-room={s.room}
-      />
-    ))}
-    <span class="grain" aria-hidden="true"></span>
+    <img
+      class="slide is-active"
+      src="/images/hero-scene.webp"
+      srcset="/images/hero-scene-960.webp 960w, /images/hero-scene.webp 1672w"
+      sizes="100vw"
+      alt=""
+      width="1672"
+      height="941"
+      fetchpriority="high"
+      decoding="async"
+    />
   </div>
-
-  <svg class="hero-wave hero-wave--wide" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path data-hero-draw d="M-30 430 C 140 330, 320 560, 520 480 S 800 760, 1020 690 S 1200 500, 1330 600 S 1440 720, 1480 640" />
-  </svg>
-  <svg class="hero-wave hero-wave--narrow" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path data-hero-draw d="M-20 300 C 60 230, 130 420, 210 350 S 340 250, 410 380" />
-  </svg>
 
   <div class="hero-grid">
     <h1 id="hero-title" class="hero-title">
@@ -53,99 +29,48 @@ const slides = [
     <div class="hero-copy" data-hero-fade>
       <p class="hero-kicker">Between work &amp; rest</p>
       <p class="hero-lead">Whole homes in Bengaluru for short and medium stays. Quiet, lived-in and set up for staying a while.</p>
-      <a class="hero-cta" href="/stays">Explore our stays <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-
-    <div class="hero-meta" data-hero-fade>
-      <p class="caption" aria-hidden="true">
-        <span>{slides[0].caption}</span>
-        <span class="caption-room" data-hero-room>{slides[0].room}</span>
-      </p>
-      <button type="button" class="slide-toggle" data-slide-toggle aria-pressed="false">
-        <span class="visually-hidden" data-slide-toggle-label>Pause background photos</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" class="icon-pause"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" class="icon-play"><path d="M4 3l9 5-9 5z" /></svg>
-      </button>
+      <a class="btn hero-cta" href="/stays">Explore our stays <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
 <style>
+  /* Light hero: a soft, warm 3D scene on the right and the copy on its open,
+     peach left side. */
   .hero {
+    --hero-bg: #fbd9c3;
     position: relative;
     min-height: 100svh;
-    color: var(--ink-on-dark);
-    background: var(--bg-deep);
+    color: var(--ink);
+    background: var(--hero-bg);
     overflow: clip;
     isolation: isolate;
   }
-
-  /* Full-bleed photo with a warm dark wash and fine grain (the source photos are small). */
   .hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   .slide {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0;
-    transform: scale(1.06);
-    transition: opacity 1.4s var(--ease-out), transform 7s linear;
+    object-position: 70% 50%;
   }
-  .slide.is-active { opacity: 1; transform: scale(1); }
+  /* A gentle wash on the left keeps the type crisp on wide screens. */
   .hero-media::after {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(to bottom, rgba(42, 27, 18, 0.55) 0%, rgba(42, 27, 18, 0.25) 35%, rgba(42, 27, 18, 0.3) 60%, rgba(42, 27, 18, 0.78) 100%),
-      rgba(42, 27, 18, 0.3);
-  }
-  .grain {
-    position: absolute;
-    inset: -50%;
-    z-index: 1;
-    opacity: 0.22;
-    mix-blend-mode: overlay;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* A hand-drawn rust line, echoing the one in the guest section. */
-  .hero-wave {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  .hero-wave path {
-    fill: none;
-    stroke: color-mix(in srgb, var(--rust) 75%, var(--bg));
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.9;
-  }
-  .hero-wave--narrow { display: none; }
-  @media (max-width: 760px) {
-    .hero-wave--wide { display: none; }
-    .hero-wave--narrow { display: block; }
+    background: linear-gradient(to right, color-mix(in srgb, var(--hero-bg) 70%, transparent) 0%, transparent 45%);
   }
 
   .hero-grid {
     position: relative;
     min-height: 100svh;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 1.5rem 2rem;
-    padding: clamp(6rem, 11vw, 8.5rem) var(--gutter) clamp(1.5rem, 3vw, 2.25rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1.2fr;
+    padding: clamp(6.5rem, 11vw, 8.5rem) var(--gutter) clamp(2rem, 5vw, 4rem);
   }
 
   .hero-title { display: contents; color: inherit; }
-  /* Refined wordmark: light Cormorant in widely spaced capitals, echoing the
-     logo, with "Living" set in italic. */
   .word {
     display: block;
     overflow: hidden;
@@ -153,123 +78,67 @@ const slides = [
     font-family: 'Cormorant Garamond Variable', var(--font-display);
     font-weight: 300;
     font-variation-settings: normal;
-    font-size: clamp(2.2rem, 8.4vw, 10rem);
+    font-size: clamp(2.4rem, 6.2vw, 7.5rem);
     line-height: 1;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-on-dark);
+    color: var(--ink);
   }
   .word > span { display: inline-block; }
-  .word em { font-style: italic; text-transform: none; letter-spacing: 0.01em; }
-  .word--top { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
-  .word--bottom { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+  .word--top { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .word--bottom {
+    grid-column: 1 / -1; grid-row: 3;
+    justify-self: start;
+    padding-left: 2.2em;
+    margin-top: -0.12em;
+  }
+  .word em {
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 1.2em;
+    color: var(--rust);
+  }
 
   .hero-copy {
-    grid-column: 1; grid-row: 3;
-    align-self: end;
-    max-width: 30rem;
+    grid-column: 1; grid-row: 4;
+    max-width: 27rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
   }
   .hero-kicker {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: var(--step-2);
-    line-height: 1.1;
+    font-size: var(--step-1);
+    line-height: 1.2;
+    color: var(--rust);
   }
   .hero-lead {
-    margin-top: 0.85rem;
+    margin-top: 0.6rem;
     font-size: var(--step-0);
-    line-height: 1.55;
-    color: var(--ink-on-dark);
+    line-height: 1.6;
+    color: var(--ink);
     max-width: 34ch;
   }
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 44px;
-    margin-top: 1.25rem;
-    color: var(--ink-on-dark);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
-  }
+  .hero-cta { margin-top: 1.5rem; }
   .hero-cta .arrow { transition: transform 0.4s var(--ease-out); }
   .hero-cta:hover .arrow { transform: translateX(6px); }
 
-  .hero-meta {
-    grid-column: 1 / -1; grid-row: 4;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line-on-dark);
-  }
-  .caption {
-    display: flex;
-    gap: 0.75rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .caption-room::before { content: '/'; margin-right: 0.75rem; opacity: 0.6; }
-  .slide-toggle {
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid var(--line-on-dark);
-    background: transparent;
-    color: var(--ink-on-dark);
-    cursor: pointer;
-  }
-  .slide-toggle:hover { background: rgba(250, 241, 228, 0.12); }
-  .slide-toggle svg { width: 14px; height: 14px; fill: currentColor; }
-  .slide-toggle .icon-play { display: none; }
-  .slide-toggle[aria-pressed='true'] .icon-play { display: block; }
-  .slide-toggle[aria-pressed='true'] .icon-pause { display: none; }
-
+  /* Phones: copy on the peach background, the scene as a band below it. */
   @media (max-width: 760px) {
-    .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; padding-top: 6.5rem; }
-    .hero-copy { grid-column: 1; align-self: end; }
+    .hero { min-height: auto; display: flex; flex-direction: column; }
+    .hero-media { position: relative; inset: auto; z-index: 0; order: 2; aspect-ratio: 1 / 1; }
+    .hero-media::after { background: linear-gradient(to bottom, var(--hero-bg) 0%, transparent 30%); }
+    .slide { object-position: 74% 70%; }
+    .hero-grid {
+      min-height: auto;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      padding-top: 6.5rem;
+      padding-bottom: 1rem;
+    }
+    .word--top, .word--bottom { grid-row: auto; }
+    .hero-copy { grid-row: auto; }
     .word { font-size: 11.2vw; letter-spacing: 0.1em; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .slide { transition: none; transform: none; }
-  }
 </style>
-
-<script>
-  // Background photo cross-fade with a pause control (WCAG 2.2.2).
-  const slides = Array.from(document.querySelectorAll<HTMLImageElement>('[data-slide]'));
-  const room = document.querySelector<HTMLElement>('[data-hero-room]');
-  const toggle = document.querySelector<HTMLButtonElement>('[data-slide-toggle]');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let index = 0;
-  let timer: number | undefined;
-
-  const show = (i: number) => {
-    slides[index].classList.remove('is-active');
-    index = (i + slides.length) % slides.length;
-    slides[index].classList.add('is-active');
-    if (room) room.textContent = slides[index].dataset.room || '';
-  };
-  const play = () => { timer = window.setInterval(() => show(index + 1), 5500); };
-  const pause = () => { window.clearInterval(timer); timer = undefined; };
-  const setPaused = (paused: boolean) => {
-    toggle?.setAttribute('aria-pressed', String(paused));
-    paused ? pause() : play();
-  };
-
-  if (slides.length > 1) {
-    setPaused(reduced);
-    toggle?.addEventListener('click', () => setPaused(timer !== undefined));
-  } else if (toggle) {
-    toggle.hidden = true;
-  }
-</script>
