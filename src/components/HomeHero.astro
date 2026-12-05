@@ -1,0 +1,145 @@
+---
+import { site } from '../data/site';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero-media" data-hero-media>
+    <img
+      class="slide is-active"
+      src="/images/hero-living.webp"
+      srcset="/images/hero-living-1000.webp 1000w, /images/hero-living.webp 2000w"
+      sizes="(max-width: 760px) 100vw, 56vw"
+      alt="Cassia's living room: a blush sofa against a patterned feature wall, gold nesting tables and a blue front door"
+      width="2000"
+      height="1125"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+
+  <div class="hero-grid">
+    <h1 id="hero-title" class="hero-title">
+      <span class="visually-hidden">Marvelous Living, {site.tagline.toLowerCase()}</span>
+      <span class="word word--top" aria-hidden="true" data-hero-word="left"><span data-hero-rise>Marvelous</span></span>
+      <span class="word word--bottom" aria-hidden="true" data-hero-word="right"><span data-hero-rise><em>Living</em></span></span>
+    </h1>
+
+    <div class="hero-copy" data-hero-fade>
+      <p class="hero-kicker">Between work &amp; rest</p>
+      <p class="hero-lead">Whole homes in Bengaluru for short and medium stays. Quiet, lived-in and set up for staying a while.</p>
+      <a class="btn hero-cta" href="/stays">Explore our stays <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Split hero: the copy on beige at the left, Cassia's living room
+     in a softly rounded panel on the right. */
+  .hero {
+    --hero-bg: #f9eddf;
+    position: relative;
+    min-height: 100svh;
+    color: var(--ink);
+    background: var(--hero-bg);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .hero-media {
+    position: absolute;
+    top: clamp(5.5rem, 9vw, 7rem);
+    right: var(--gutter);
+    bottom: clamp(1.5rem, 3vw, 2.5rem);
+    width: 56%;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: 999px 24px 24px 24px;
+  }
+  .slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 22% 60%;
+  }
+
+  .hero-grid {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1.2fr;
+    padding: clamp(6.5rem, 11vw, 8.5rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero-title { display: contents; color: inherit; }
+  .word {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    font-family: 'Cormorant Garamond Variable', var(--font-display);
+    font-weight: 300;
+    font-variation-settings: normal;
+    font-size: clamp(2.4rem, 4.4vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .word > span { display: inline-block; }
+  .word--top { grid-column: 1; grid-row: 2; justify-self: start; }
+  .word--bottom {
+    grid-column: 1; grid-row: 3;
+    justify-self: start;
+    padding-left: 2.2em;
+    margin-top: -0.12em;
+  }
+  .word em {
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 1.2em;
+    color: var(--rust);
+  }
+
+  .hero-copy {
+    grid-column: 1; grid-row: 4;
+    max-width: 27rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .hero-kicker {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: 1.2;
+    color: var(--rust);
+  }
+  .hero-lead {
+    margin-top: 0.6rem;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 34ch;
+  }
+  .hero-cta { margin-top: 1.5rem; }
+  .hero-cta .arrow { transition: transform 0.4s var(--ease-out); }
+  .hero-cta:hover .arrow { transform: translateX(6px); }
+
+  /* Phones: copy on the beige background, the scene as a band below it. */
+  @media (max-width: 760px) {
+    .hero { min-height: auto; display: flex; flex-direction: column; }
+    .hero-media { position: relative; inset: auto; width: auto; z-index: 0; order: 2; aspect-ratio: 4 / 3; margin: 0 var(--gutter) 1.5rem; border-radius: 160px 20px 20px 20px; }
+    .slide { object-position: 45% 60%; }
+    .hero-grid {
+      min-height: auto;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      padding-top: 6.5rem;
+      padding-bottom: 1rem;
+    }
+    .word--top, .word--bottom { grid-row: auto; }
+    .hero-copy { grid-row: auto; }
+    .word { font-size: 11.2vw; letter-spacing: 0.1em; }
+  }
+</style>
