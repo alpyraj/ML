@@ -35,8 +35,8 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 </section>
 
 <style>
-  /* Light hero: a soft, warm 3D scene on the right and the copy on its open,
-     beige left side. */
+  /* Split hero: the copy on beige at the left, the illustrated living room
+     in a softly rounded panel on the right. */
   .hero {
     --hero-bg: #f9eddf;
     position: relative;
@@ -46,26 +46,28 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css';
     overflow: clip;
     isolation: isolate;
   }
-  .hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero-media {
+    position: absolute;
+    top: clamp(5.5rem, 9vw, 7rem);
+    right: var(--gutter);
+    bottom: clamp(1.5rem, 3vw, 2.5rem);
+    width: 56%;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: 999px 24px 24px 24px;
+  }
   .slide {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 70% 50%;
-  }
-  /* A gentle wash on the left keeps the type crisp on wide screens. */
-  .hero-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, color-mix(in srgb, var(--hero-bg) 70%, transparent) 0%, transparent 45%);
+    object-position: 55% 50%;
   }
 
   .hero-grid {
     position: relative;
     min-height: 100svh;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
     grid-template-rows: 1fr auto auto auto 1.2fr;
     padding: clamp(6.5rem, 11vw, 8.5rem) var(--gutter) clamp(2rem, 5vw, 4rem);
   }
@@ -78,16 +80,16 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css';
     font-family: 'Cormorant Garamond Variable', var(--font-display);
     font-weight: 300;
     font-variation-settings: normal;
-    font-size: clamp(2.4rem, 6.2vw, 7.5rem);
+    font-size: clamp(2.4rem, 4.4vw, 5.5rem);
     line-height: 1;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink);
   }
   .word > span { display: inline-block; }
-  .word--top { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .word--top { grid-column: 1; grid-row: 2; justify-self: start; }
   .word--bottom {
-    grid-column: 1 / -1; grid-row: 3;
+    grid-column: 1; grid-row: 3;
     justify-self: start;
     padding-left: 2.2em;
     margin-top: -0.12em;
@@ -127,9 +129,8 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css';
   /* Phones: copy on the beige background, the scene as a band below it. */
   @media (max-width: 760px) {
     .hero { min-height: auto; display: flex; flex-direction: column; }
-    .hero-media { position: relative; inset: auto; z-index: 0; order: 2; aspect-ratio: 1 / 1; }
-    .hero-media::after { background: linear-gradient(to bottom, var(--hero-bg) 0%, transparent 30%); }
-    .slide { object-position: 74% 70%; }
+    .hero-media { position: relative; inset: auto; width: auto; z-index: 0; order: 2; aspect-ratio: 4 / 3; margin: 0 var(--gutter) 1.5rem; border-radius: 160px 20px 20px 20px; }
+    .slide { object-position: 45% 60%; }
     .hero-grid {
       min-height: auto;
       grid-template-columns: 1fr;
