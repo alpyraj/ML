@@ -1,22 +1,22 @@
 /* ==========================================================================
-   Marvelous Living, alternate design ("Garden City").
-   Limestone ground, deep slate ink, a eucalyptus band and a brass accent.
+   Marvelous Living, alternate design ("Garden City"), in the brand colours
+   from marvelousliving.in and the logo: cream, olive, rust, gold, deep brown.
    Tall condensed capitals for headings, a fine handwritten script laid over
    them, and a geometric sans for reading.
    ========================================================================== */
 :root {
-  --bg: #ece7df;          /* limestone: page ground */
-  --bg-alt: #e3ddd2;      /* a shade deeper, for panels */
-  --ink: #1f2d2b;         /* deep slate-green: text */
-  --sage: #557f76;        /* script accent on light grounds */
-  --band: #2f5a53;        /* eucalyptus: the colour band */
-  --brass: #e2c48a;       /* script accent on dark grounds */
-  --deep: #172220;        /* footer and menu */
-  --white: #fbf9f5;
+  --bg: #faf1e4;          /* brand cream: page ground */
+  --bg-alt: #f1e4d1;      /* a shade deeper, for panels */
+  --ink: #444d3b;         /* brand olive: text */
+  --sage: #a8482b;        /* brand rust: script accent on light grounds */
+  --band: #444d3b;        /* brand olive: the colour band, pills, buttons */
+  --brass: #d9b27a;       /* logo gold, lifted to read on dark grounds */
+  --deep: #2a1b12;        /* brand deep brown: footer */
+  --white: #fffdf9;
 
   --ink-soft: color-mix(in srgb, var(--ink) 78%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 16%, transparent);
-  --ink-on-dark: #f1ede6;
+  --ink-on-dark: #faf1e4;
   --ink-on-dark-soft: color-mix(in srgb, var(--ink-on-dark) 72%, var(--band));
   --line-on-dark: color-mix(in srgb, var(--ink-on-dark) 20%, transparent);
 
@@ -28,7 +28,7 @@
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --section-pad: clamp(5rem, 12vw, 10rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-photo: 0 24px 48px -20px rgba(23, 34, 32, 0.45), 0 2px 6px rgba(23, 34, 32, 0.12);
+  --shadow-photo: 0 24px 48px -20px rgba(42, 27, 18, 0.45), 0 2px 6px rgba(42, 27, 18, 0.12);
 
   --step--1: clamp(0.82rem, 0.8rem + 0.12vw, 0.9rem);
   --step-0: clamp(1rem, 0.97rem + 0.18vw, 1.1rem);
@@ -149,7 +149,7 @@ p { text-wrap: pretty; max-width: 60ch; }
 }
 .btn:hover, .btn:focus-visible { color: var(--btn-fill-fg, var(--white)); border-color: var(--btn-fill, var(--ink)); }
 .btn:hover::before, .btn:focus-visible::before { transform: none; }
-.btn--solid { background: var(--band); color: var(--white); border-color: var(--band); --btn-fill: var(--ink); }
+.btn--solid { background: var(--sage); color: var(--white); border-color: var(--sage); --btn-fill: var(--deep); }
 .on-dark .btn, .on-band .btn { --btn-fg: var(--ink-on-dark); --btn-fill: var(--ink-on-dark); --btn-fill-fg: var(--ink); }
 .btn .arrow { transition: transform 0.35s var(--ease-out); }
 .btn:hover .arrow { transform: translateX(4px); }
