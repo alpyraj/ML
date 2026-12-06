@@ -49,6 +49,19 @@ const photos = {
   kitchen2: img('kitchen2.webp', 'Kitchen detail', 523, 405),
 };
 
+const aurelia = {
+  living: img('aurelia-living.webp', 'Aurelia living room: a brown three-seater sofa, a wooden coffee table and a framed moonlit painting', 1189, 1323),
+  tv: img('aurelia-tv-unit.webp', 'Wall-mounted TV on a wood panel with a shelf of books, a woven lamp and plants', 933, 1400),
+  bedroom: img('aurelia-bedroom.webp', 'Double bed with a wooden headboard, olive cushions and maroon curtains', 1056, 1400),
+  wardrobe: img('aurelia-wardrobe.webp', 'Two-door wooden wardrobe with a full-length mirror on the side', 788, 1400),
+  kitchen: img('aurelia-kitchen.webp', 'Kitchen counter with a two-burner gas stove and an electric cooker', 1162, 1354),
+  oven: img('aurelia-oven.webp', 'Oven toaster grill under a shelf of white and gold mugs', 1055, 1400),
+  water: img('aurelia-water-purifier.webp', 'Water purifier above the kitchen sink', 788, 1400),
+  fridge: img('aurelia-fridge.webp', 'Single-door refrigerator in the utility area', 788, 1400),
+  basin: img('aurelia-washbasin.webp', 'Wash basin and mirror in the bathroom', 788, 1400),
+  bathroom: img('aurelia-bathroom.webp', 'Bathroom with a western toilet and grey stone tiles', 788, 1400),
+};
+
 const coreAmenities = [
   { title: 'High-speed WiFi', text: 'Fast, reliable and free. Good enough for video calls or streaming.' },
   { title: 'Full kitchen', text: 'Well-equipped for cooking your own meals, with a dedicated dining area.' },
@@ -110,9 +123,8 @@ export const properties: Property[] = [
       'Aurelia is in BTM Layout 2nd Stage, about 400 m from BTM Metro, with cafés and restaurants nearby and Vega City Mall a few minutes away. It suits business travellers, visiting academics and families in town for treatment at Jayadeva Hospital.',
       'The apartment sleeps two, with a queen bed in the bedroom, a sofa in the living room, a full kitchen and one bathroom. The whole space is yours for the length of your stay. Parking is on the street only; there is no parking inside the property.',
     ],
-    // TODO: replace with Aurelia's own photos when they arrive.
-    hero: photos.bedroom2,
-    gallery: [photos.bedroom2, photos.dining, photos.kitchen2],
+    hero: aurelia.living,
+    gallery: [aurelia.living, aurelia.tv, aurelia.bedroom, aurelia.wardrobe, aurelia.kitchen, aurelia.oven, aurelia.water, aurelia.fridge, aurelia.basin, aurelia.bathroom],
     amenities: coreAmenities.map((a) =>
       a.title === 'Free car parking'
         ? { title: 'On-street parking', text: 'Parking is on the street outside. There is no parking inside the property.' }
@@ -127,8 +139,6 @@ export const properties: Property[] = [
     ],
     airbnbUrl: 'https://www.airbnb.co.in/h/marvelousliving',
     address: '7th Cross, 8th Main, BTM 2nd Stage, Bengaluru',
-    /** Photos are still placeholders. */
-    draft: true,
   },
 ];
 
