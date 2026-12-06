@@ -1,0 +1,13 @@
+{
+  "name": "Marvelous Living",
+  "short_name": "Marvelous Living",
+  "description": "Serviced apartments in BTM Layout, Bengaluru",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FAF1E4",
+  "theme_color": "#FAF1E4",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

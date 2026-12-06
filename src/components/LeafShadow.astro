@@ -6,7 +6,7 @@ const { flip = false } = Astro.props;
 const leaflets = Array.from({ length: 14 }, (_, i) => i);
 ---
 
-<div class:list={['leaves', { flip }]} aria-hidden="true">
+<div class:list={['leaves', { flip }]} aria-hidden="true" data-leaves>
   <svg viewBox="0 0 600 600" focusable="false">
     <g fill="currentColor">
       <path d="M40 600 C 180 420, 300 300, 560 120" stroke="currentColor" stroke-width="6" fill="none" />
@@ -37,9 +37,6 @@ const leaflets = Array.from({ length: 14 }, (_, i) => i);
     filter: blur(10px);
     pointer-events: none;
     transform-origin: 100% 0;
-    animation: sway 9s ease-in-out infinite alternate;
   }
-  .leaves.flip { right: auto; left: -10%; top: auto; bottom: -10%; transform: scaleX(-1); transform-origin: 0 100%; animation-name: sway-flip; }
-  @keyframes sway { from { rotate: -2deg; } to { rotate: 3deg; } }
-  @keyframes sway-flip { from { rotate: 2deg; } to { rotate: -3deg; } }
+  .leaves.flip { right: auto; left: -10%; top: auto; bottom: -10%; transform: scaleX(-1); transform-origin: 0 100%; }
 </style>

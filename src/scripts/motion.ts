@@ -189,24 +189,26 @@ function prints() {
   });
 }
 
-/** The giant marquee drifts on its own and speeds up (or reverses) with scrolling. */
+/** The giant marquee moves only while the visitor scrolls (so nothing moves on
+ *  its own for long), and changes direction with the scroll. */
 function marquee() {
   document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((el) => {
     const track = el.querySelector<HTMLElement>('.marquee-track');
     if (!track) return;
-    const loop = gsap.to(track, { xPercent: -50, ease: 'none', duration: 38, repeat: -1 });
-    let dir = 1;
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top bottom',
-      end: 'bottom top',
-      onUpdate(self) {
-        dir = self.direction;
-        const boost = Math.min(Math.abs(self.getVelocity()) / 220, 6);
-        gsap.to(loop, { timeScale: dir * (1 + boost), duration: 0.25, overwrite: true });
-        gsap.to(loop, { timeScale: dir, duration: 1.2, delay: 0.25, ease: 'power2.out' });
-      },
+    gsap.fromTo(track, { xPercent: 0 }, {
+      xPercent: -22,
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
     });
+  });
+}
+
+/** Decorative spinners and leaf shadows turn with scrolling rather than on a loop. */
+function scrollTurns() {
+  const badge = document.querySelector('.badge svg');
+  if (badge) gsap.to(badge, { rotation: 300, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.utils.toArray<HTMLElement>('[data-leaves]').forEach((leaf) => {
+    gsap.fromTo(leaf, { rotation: -3 }, { rotation: 4, ease: 'none', scrollTrigger: { trigger: leaf.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 }
 
@@ -254,6 +256,7 @@ function init() {
   unveil();
   prints();
   marquee();
+  scrollTurns();
   counters();
   stamps();
 }

@@ -1,7 +1,19 @@
+const WA_NUMBER = '919048690340';
+
+/** A WhatsApp link with a ready-written first message. */
+export const waLink = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
 export const site = {
   name: 'Marvelous Living',
   tagline: 'Serviced apartments in Bengaluru',
+  url: 'https://marvelousliving.in',
   email: 'marvelousliving.blr@gmail.com',
+  /** Shown on the page and used for tel: links and structured data. */
+  phone: '+91 90486 90340',
+  phoneHref: 'tel:+919048690340',
+  airbnbProfile: 'https://www.airbnb.co.in/h/marvelousliving',
+  checkIn: '12:00',
+  checkOut: '10:00',
   whatsapp: 'https://wa.me/919048690340',
   whatsappEnquiry:
     "https://wa.me/919048690340?text=Hi%20Marvelous%20Living%2C%20I%27d%20like%20to%20check%20availability.",

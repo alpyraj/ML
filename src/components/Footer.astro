@@ -13,15 +13,16 @@ const year = new Date().getFullYear();
 
     <div class="cols">
       <div class="contact">
-        <a class="big-link" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="big-link" href={site.whatsappEnquiry} target="_blank" rel="noopener">WhatsApp us<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="big-link" href={site.phoneHref}>{site.phone}</a>
         <a class="big-link" href={`mailto:${site.email}`}>{site.email}</a>
-        <p class="intro">Serviced apartments in BTM Layout, Bengaluru. Book on Airbnb, or message us for the fastest reply.</p>
+        <p class="intro">Serviced apartments in BTM Layout, Bengaluru. Book on Airbnb, or message us on WhatsApp for the fastest reply. Check-in from 12:00 PM, check-out by 10:00 AM.</p>
       </div>
       <nav aria-label="Stays">
         <h2 class="col-title">Stays</h2>
         <ul role="list">
-          {properties.map((p) => <li><a href={`/stays/${p.slug}`}>{p.name}</a></li>)}
-          <li><a href="/stays">All stays</a></li>
+          {properties.map((p) => <li><a href={`/stays/${p.slug}/`}>{p.name}</a></li>)}
+          <li><a href="/stays/">All stays</a></li>
         </ul>
       </nav>
       <nav aria-label="Help">
@@ -51,7 +52,8 @@ const year = new Date().getFullYear();
   .big-link { font-family: var(--font-caps); font-weight: 300; text-transform: uppercase; font-size: var(--step-2); line-height: 1.15; }
   .intro { color: var(--ink-on-dark-soft); max-width: 40ch; margin-top: 1rem; }
   .col-title { font-family: var(--font-caps); font-weight: 400; font-size: var(--step-0); letter-spacing: 0.12em; color: var(--brass); margin-bottom: 1rem; }
-  ul { display: grid; gap: 0.35rem; }
+  ul { display: grid; gap: 0.1rem; }
+  ul a { display: inline-flex; align-items: center; min-height: 32px; }
   a { text-decoration: none; color: var(--ink-on-dark); overflow-wrap: anywhere; }
   a:hover { color: var(--brass); }
   .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 4rem; color: var(--ink-on-dark-soft); font-size: var(--step--1); }

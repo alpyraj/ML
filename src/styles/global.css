@@ -14,7 +14,7 @@
   --deep: #2a1b12;        /* brand deep brown: footer */
   --white: #fffdf9;
 
-  --ink-soft: color-mix(in srgb, var(--ink) 78%, var(--bg));
+  --ink-soft: color-mix(in srgb, var(--ink) 88%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 16%, transparent);
   --ink-on-dark: #faf1e4;
   --ink-on-dark-soft: color-mix(in srgb, var(--ink-on-dark) 72%, var(--band));

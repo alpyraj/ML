@@ -7,15 +7,33 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Analytics from '../components/Analytics.astro';
+import { organization } from '../data/schema';
 
 interface Props {
   title: string;
   description: string;
-  /** Home opens on a full-screen photo, so the header starts light there. */
+  /** Home opens on a full-screen photo, so the header behaves differently there. */
   home?: boolean;
+  /** Social preview image, a path under /public (1200 x 630 JPEG). */
+  image?: string;
+  imageAlt?: string;
+  /** Extra schema.org objects for this page; the organisation is always included. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
 }
-const { title, description, home = false } = Astro.props;
+const {
+  title,
+  description,
+  home = false,
+  image = '/og/home.jpg',
+  imageAlt = "Cassia's living room at Marvelous Living, Bengaluru",
+  schema = [],
+  noindex = false,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...schema] };
 ---
 
 <!doctype html>
@@ -26,11 +44,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#FAF1E4" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:site_name" content="Marvelous Living" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Analytics />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body data-home={home ? 'true' : undefined}>

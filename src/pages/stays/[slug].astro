@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import StayCard from '../../components/StayCard.astro';
 import { properties, type Property } from '../../data/properties';
-import { site } from '../../data/site';
+import { site, waLink } from '../../data/site';
+import { breadcrumbs, lodging } from '../../data/schema';
 
 export function getStaticPaths() {
   return properties.map((stay) => ({ params: { slug: stay.slug }, props: { stay } }));
@@ -19,12 +20,25 @@ const facts = [
 ];
 ---
 
-<Base title={`${stay.name}, ${stay.area} | Marvelous Living`} description={stay.summary}>
-  <article>
+<Base
+  title={stay.seoTitle}
+  description={stay.seoDescription}
+  image={`/og/${stay.slug}.jpg`}
+  imageAlt={stay.hero.alt}
+  schema={[
+    lodging(stay),
+    breadcrumbs([
+      { name: 'Home', path: '/' },
+      { name: 'Stays', path: '/stays/' },
+      { name: stay.name, path: `/stays/${stay.slug}/` },
+    ]),
+  ]}
+>
+  <article data-stay={stay.slug}>
     <header class="intro container">
       <nav aria-label="Breadcrumb" class="crumbs">
         <ol role="list">
-          <li><a href="/stays">Stays</a></li>
+          <li><a href="/stays/">Stays</a></li>
           <li aria-current="page">{stay.name}</li>
         </ol>
       </nav>
@@ -138,7 +152,7 @@ const facts = [
           <a class="btn btn--solid" href={stay.airbnbUrl} target="_blank" rel="noopener">
             Book on Airbnb<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
-          <a class="btn" href={site.whatsappEnquiry} target="_blank" rel="noopener">
+          <a class="btn" href={waLink(`Hi Marvelous Living, I'd like to check availability for ${stay.name} (${stay.area}).`)} target="_blank" rel="noopener">
             Enquire on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>
@@ -177,7 +191,7 @@ const facts = [
   .intro { padding-top: clamp(7.5rem, 14vw, 10rem); text-align: center; }
   .crumbs ol { display: flex; justify-content: center; gap: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 2rem; }
   .crumbs li + li::before { content: '·'; margin-right: 0.5rem; }
-  .crumbs a { font-weight: 500; }
+  .crumbs a { font-weight: 500; display: inline-flex; align-items: center; min-height: 24px; }
   .intro .script { --script-size: var(--step-3); }
   .title { font-size: var(--step-giant); line-height: 0.9; }
   .sub { margin: 1.25rem auto 0; font-size: var(--step-1); font-weight: 300; color: var(--ink-soft); }

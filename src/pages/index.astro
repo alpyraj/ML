@@ -5,6 +5,7 @@ import HomeHero from '../components/HomeHero.astro';
 import LeafShadow from '../components/LeafShadow.astro';
 import { properties } from '../data/properties';
 import { site } from '../data/site';
+import { website, stayList, faqPage } from '../data/schema';
 
 const [cassia, aurelia] = properties;
 const marquee = ['Whole homes', 'Fast WiFi', 'Full kitchens', 'A real host', 'Long stays', 'BTM Layout'];
@@ -18,9 +19,11 @@ const pillarPhotos = [
 
 <Base
   home
-  title="Marvelous Living | Serviced apartments in Bengaluru"
-  description="Whole-home serviced apartments in Bengaluru for short and medium stays. Set up for working, resting and staying a while."
+  title="Marvelous Living | Serviced Apartments in BTM Layout, Bengaluru"
+  description="Whole-home 1 BHK serviced apartments in BTM Layout, Bengaluru, for short and long stays. Full kitchen, workspace, fast WiFi and a host on WhatsApp."
+  schema={[website, stayList(properties), faqPage(site.faq)]}
 >
+  <link slot="head" rel="preload" as="image" href="/images/hero-living.webp" imagesrcset="/images/hero-living-1000.webp 1000w, /images/hero-living.webp 2000w" imagesizes="100vw" fetchpriority="high" />
   <HomeHero />
 
   <!-- INTRO -->
@@ -33,7 +36,7 @@ const pillarPhotos = [
           <h2 id="intro-title" data-split>A city home that feels like yours from the first night</h2>
         </div>
         <p class="lead" data-reveal>Whether you are here for a weekend or a few months, every stay is a whole apartment in BTM Layout with a kitchen, a proper desk and a host on WhatsApp.</p>
-        <a class="text-link" href="/stays" data-reveal>Explore our stays</a>
+        <a class="text-link" href="/stays/" data-reveal>Explore our stays</a>
       </div>
       <figure class="print intro-print" style="--tilt: 5deg; --ratio: 4 / 4.4" data-print>
         <img src={cassia.hero.src} alt={cassia.hero.alt} width={cassia.hero.width} height={cassia.hero.height} loading="lazy" />
@@ -51,16 +54,16 @@ const pillarPhotos = [
       </div>
 
       <div class="collage">
-        <a class="tile tile--a" href={`/stays/${cassia.slug}`} data-speed="0.92">
+        <a class="tile tile--a" href={`/stays/${cassia.slug}/`} data-speed="0.92">
           <span class="frame" data-unveil><img src={cassia.hero.src} alt="" width={cassia.hero.width} height={cassia.hero.height} loading="lazy" style={`view-transition-name: photo-${cassia.slug}`} /></span>
           <span class="tile-name">{cassia.name}</span>
           <span class="tile-meta">{cassia.area} · {cassia.type} · free parking</span>
         </a>
         <figure class="tile tile--b" data-speed="1.12">
-          <span class="frame" data-unveil><img src="/images/aurelia-kitchen.webp" alt="Aurelia's kitchen counter with a two-burner gas stove and an electric cooker" width="1162" height="1354" loading="lazy" /></span>
+          <span class="frame" data-unveil><img src="/images/aurelia-kitchen.webp" alt="Aurelia's kitchen counter with a two-burner gas stove and an electric cooker" width="944" height="1100" loading="lazy" /></span>
           <figcaption class="tile-label">Full kitchens</figcaption>
         </figure>
-        <a class="tile tile--c" href={`/stays/${aurelia.slug}`} data-speed="1.04">
+        <a class="tile tile--c" href={`/stays/${aurelia.slug}/`} data-speed="1.04">
           <span class="frame" data-unveil><img src={aurelia.hero.src} alt="" width={aurelia.hero.width} height={aurelia.hero.height} loading="lazy" style={`view-transition-name: photo-${aurelia.slug}`} /></span>
           <span class="tile-name">{aurelia.name}</span>
           <span class="tile-meta">{aurelia.area} · ~400 m from BTM Metro</span>
@@ -75,7 +78,7 @@ const pillarPhotos = [
         </figure>
         <div class="tile tile--f" data-speed="0.95">
           <p>Each home is booked whole: no shared rooms, no shared walls. Book on Airbnb, or message us for longer stays.</p>
-          <a class="btn" href="/stays">See all stays <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="/stays/">See all stays <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>

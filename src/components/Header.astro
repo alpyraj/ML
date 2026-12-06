@@ -4,7 +4,7 @@ import { properties } from '../data/properties';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const links = [
-  { href: '/stays', label: 'Our stays', script: 'Homes' },
+  { href: '/stays/', label: 'Our stays', script: 'Homes' },
   { href: '/#why', label: 'Why stay', script: 'Personal' },
   { href: '/#long-stays', label: 'Long stays', script: 'Settle in' },
   { href: '/#faq', label: 'Questions', script: 'Good to know' },
@@ -23,7 +23,7 @@ const links = [
       <img class="logo-light" src="/images/ml-logo-light.svg" alt="" width="533" height="157" />
     </a>
 
-    <a class="pill book" href="/stays">
+    <a class="pill book" href="/stays/">
       <span>Book</span>
       <svg class="wave" viewBox="0 0 26 14" aria-hidden="true" focusable="false"><path d="M1 9c3-4 6-4 9 0s6 4 9 0M17 4l6 3-6 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </a>
@@ -46,12 +46,13 @@ const links = [
       <p class="small-caps">The homes</p>
       <ul role="list" class="menu-stays">
         {properties.map((p) => (
-          <li><a href={`/stays/${p.slug}`}>{p.name}<span> · {p.area}</span></a></li>
+          <li><a href={`/stays/${p.slug}/`}>{p.name}<span> · {p.area}</span></a></li>
         ))}
       </ul>
       <p class="small-caps">Talk to us</p>
       <ul role="list">
         <li><a href={site.whatsappEnquiry} target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
     </div>

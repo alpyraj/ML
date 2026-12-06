@@ -3,9 +3,14 @@ import Base from '../../layouts/Base.astro';
 import StayCard from '../../components/StayCard.astro';
 import LeafShadow from '../../components/LeafShadow.astro';
 import { properties } from '../../data/properties';
+import { breadcrumbs, stayList } from '../../data/schema';
 ---
 
-<Base title="Stays | Marvelous Living, Bengaluru" description="Browse our serviced apartments in Bengaluru: whole homes with a kitchen, workspace and fast WiFi.">
+<Base
+  title="Serviced Apartments in BTM Layout, Bengaluru | Marvelous Living"
+  description="Compare our whole-home 1 BHK serviced apartments in BTM Layout, Bengaluru. Each has a full kitchen, workspace and fast WiFi. Book on Airbnb or WhatsApp us."
+  schema={[stayList(properties), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Stays', path: '/stays/' }])]}
+>
   <section class="section head">
     <LeafShadow />
     <div class="container inner">

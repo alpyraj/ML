@@ -27,6 +27,9 @@ export interface Property {
   airbnbUrl: string;
   mapsUrl?: string;
   address?: string;
+  /** Search result title and description (keep under ~60 and ~155 characters). */
+  seoTitle: string;
+  seoDescription: string;
   /** True while the photos are still placeholders. */
   draft?: boolean;
 }
@@ -50,16 +53,16 @@ const photos = {
 };
 
 const aurelia = {
-  living: img('aurelia-living.webp', 'Aurelia living room: a brown three-seater sofa, a wooden coffee table and a framed moonlit painting', 1189, 1323),
-  tv: img('aurelia-tv-unit.webp', 'Wall-mounted TV on a wood panel with a shelf of books, a woven lamp and plants', 933, 1400),
-  bedroom: img('aurelia-bedroom.webp', 'Double bed with a wooden headboard, olive cushions and maroon curtains', 1056, 1400),
-  wardrobe: img('aurelia-wardrobe.webp', 'Two-door wooden wardrobe with a full-length mirror on the side', 788, 1400),
-  kitchen: img('aurelia-kitchen.webp', 'Kitchen counter with a two-burner gas stove and an electric cooker', 1162, 1354),
-  oven: img('aurelia-oven.webp', 'Oven toaster grill under a shelf of white and gold mugs', 1055, 1400),
-  water: img('aurelia-water-purifier.webp', 'Water purifier above the kitchen sink', 788, 1400),
-  fridge: img('aurelia-fridge.webp', 'Single-door refrigerator in the utility area', 788, 1400),
-  basin: img('aurelia-washbasin.webp', 'Wash basin and mirror in the bathroom', 788, 1400),
-  bathroom: img('aurelia-bathroom.webp', 'Bathroom with a western toilet and grey stone tiles', 788, 1400),
+  living: img('aurelia-living.webp', 'Aurelia living room: a brown three-seater sofa, a wooden coffee table and a framed moonlit painting', 989, 1100),
+  tv: img('aurelia-tv-unit.webp', 'Wall-mounted TV on a wood panel with a shelf of books, a woven lamp and plants', 733, 1100),
+  bedroom: img('aurelia-bedroom.webp', 'Double bed with a wooden headboard, olive cushions and maroon curtains', 830, 1100),
+  wardrobe: img('aurelia-wardrobe.webp', 'Two-door wooden wardrobe with a full-length mirror on the side', 619, 1100),
+  kitchen: img('aurelia-kitchen.webp', 'Kitchen counter with a two-burner gas stove and an electric cooker', 944, 1100),
+  oven: img('aurelia-oven.webp', 'Oven toaster grill under a shelf of white and gold mugs', 829, 1100),
+  water: img('aurelia-water-purifier.webp', 'Water purifier above the kitchen sink', 619, 1100),
+  fridge: img('aurelia-fridge.webp', 'Single-door refrigerator in the utility area', 619, 1100),
+  basin: img('aurelia-washbasin.webp', 'Wash basin and mirror in the bathroom', 619, 1100),
+  bathroom: img('aurelia-bathroom.webp', 'Bathroom with a western toilet and grey stone tiles', 619, 1100),
 };
 
 const coreAmenities = [
@@ -77,6 +80,9 @@ export const properties: Property[] = [
   {
     slug: 'cassia',
     name: 'Cassia',
+    seoTitle: 'Cassia: 1 BHK Serviced Apartment, BTM Layout | Marvelous Living',
+    seoDescription:
+      'Whole 1 BHK serviced apartment in BTM Layout 1st Stage, Bengaluru. Full kitchen, workspace, fast WiFi and free parking. 800 m to Silk Board Metro.',
     number: '01',
     area: 'BTM Layout 1st Stage',
     city: 'Bengaluru',
@@ -108,6 +114,9 @@ export const properties: Property[] = [
   {
     slug: 'aurelia',
     name: 'Aurelia',
+    seoTitle: 'Aurelia: 1 BHK Serviced Apartment near BTM Metro | Marvelous Living',
+    seoDescription:
+      'Whole 1 BHK serviced apartment in BTM Layout 2nd Stage, about 400 m from BTM Metro and 5 min from Jayadeva Hospital. Full kitchen, workspace, fast WiFi.',
     number: '02',
     area: 'BTM Layout 2nd Stage',
     city: 'Bengaluru',

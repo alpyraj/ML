@@ -41,3 +41,30 @@ will make the large hero photos much sharper.
   smooth scrolling or page transition runs.
 - Split-text animation keeps a single readable copy for screen readers.
 - Hover effects also respond to keyboard focus; the photo viewer works with Esc and arrow keys.
+
+## Search (SEO)
+
+- Every page has its own title, description, canonical URL and social preview image (`public/og/`).
+- Structured data (schema.org JSON-LD) is built in `src/data/schema.ts`: the organisation, each home as a
+  `LodgingBusiness`, breadcrumbs, the list of stays and the FAQ. No prices, ratings or reviews are marked up.
+- `sitemap-index.xml` is generated on build; `public/robots.txt` points to it.
+- After launch: add the site to Google Search Console and Bing Webmaster Tools and submit the sitemap,
+  and link the Google Business Profile for each home to its page.
+
+## Ads and analytics (SEM)
+
+Tracking is off until IDs are provided at build time (for example in `.env`):
+
+```
+PUBLIC_GA4_ID=G-XXXXXXX
+PUBLIC_GOOGLE_ADS_ID=AW-XXXXXXX
+PUBLIC_GOOGLE_ADS_LEAD_LABEL=xxxxxxxx   # conversion label for "enquiry"
+PUBLIC_GTM_ID=GTM-XXXXXX                # optional, if you manage tags in Tag Manager
+PUBLIC_META_PIXEL_ID=xxxxxxxxxx         # optional, for Instagram / Facebook ads
+```
+
+Clicks on WhatsApp, Airbnb, phone and email links are sent as an `enquiry_click` dataLayer event,
+a GA4 `generate_lead` event, a Google Ads conversion and a Meta `Contact` event, with the stay and any
+`utm_*` / `gclid` values the visitor landed with. Use the stay pages as ad landing pages, for example
+`/stays/aurelia/?utm_source=google&utm_medium=cpc&utm_campaign=btm-metro`. If you add tracking, add a
+short privacy and cookie notice too.
