@@ -67,7 +67,7 @@ function revealBlocks() {
   });
 }
 
-/** Home hero: the arched window opens out until the room fills the screen. */
+/** Home hero: the framed window opens out until the room fills the screen. */
 function hero() {
   const heroEl = document.querySelector<HTMLElement>('[data-hero]');
   const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
@@ -80,18 +80,18 @@ function hero() {
     const gutter = Math.min(Math.max(16, w * 0.04), 40);
     const arch = small() ? w - 2 * gutter : Math.min(w * 0.36, 500);
     const top = small() ? 80 : Math.min(Math.max(88, h * 0.1), 112);
-    return { side: (w - arch) / 2, top, radius: arch / 2 };
+    return { side: (w - arch) / 2, top };
   };
   const state = { p: 0 };
   const draw = () => {
-    const { side, top, radius } = geometry();
+    const { side, top } = geometry();
     const q = 1 - state.p;
-    media.style.clipPath = `inset(${top * q}px ${side * q}px 0px ${side * q}px round ${radius * q}px ${radius * q}px 0px 0px)`;
+    media.style.clipPath = `inset(${top * q}px ${side * q}px 0px ${side * q}px)`;
   };
   draw();
   window.addEventListener('resize', draw);
 
-  // Entrance: the arch rises, the capitals lift and the script writes in.
+  // Entrance: the window rises, the capitals lift and the script writes in.
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from(media, { yPercent: 12, autoAlpha: 0, duration: 1.6 }, 0)
     .from('[data-hero-img]', { scale: 1.35, duration: 2.6 }, 0)
@@ -108,7 +108,7 @@ function hero() {
     .to('.badge', { autoAlpha: 0, ease: 'none', duration: 0.3 }, 0);
 }
 
-/** Inner pages: the arched photo opens out to full width as it scrolls into view. */
+/** Inner pages: the framed photo opens out to full width as it scrolls into view. */
 function expand() {
   document.querySelectorAll<HTMLElement>('[data-expand]').forEach((wrap) => {
     const media = wrap.querySelector<HTMLElement>('figure');
@@ -116,8 +116,7 @@ function expand() {
     const state = { p: 0 };
     const draw = () => {
       const side = (window.matchMedia('(max-width: 960px)').matches ? 8 : 26) * (1 - state.p);
-      const r = media.clientWidth * (0.5 - side / 100) * (1 - state.p);
-      media.style.clipPath = `inset(0 ${side}% 0 ${side}% round ${r}px ${r}px 0 0)`;
+      media.style.clipPath = `inset(0 ${side}% 0 ${side}%)`;
     };
     draw();
     window.addEventListener('resize', draw);

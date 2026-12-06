@@ -74,6 +74,24 @@ const links = [
     padding: 1rem var(--gutter);
   }
   .bar > * { pointer-events: auto; }
+  /* Once the page scrolls, the bar gets a cream background so it reads over anything. */
+  .bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--line);
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .site-header.has-bg .bar::before { opacity: 1; transform: none; }
+  .site-header.has-bg .bar { padding-block: 0.6rem; }
+  .site-header.menu-open .bar::before { opacity: 0; }
+  .bar { transition: padding 0.4s var(--ease-out); }
 
   /* Floating pills: they sit over every ground, so they carry their own colour. */
   .pill {
@@ -104,11 +122,10 @@ const links = [
   .book:hover .wave { transform: translateX(3px); }
   .site-header.menu-open .pill { background: var(--ink-on-dark); color: var(--ink); }
 
-  /* On home the logo steps aside while the opening photo opens out, then returns. */
   .logo { display: inline-grid; align-items: center; min-height: 44px; transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
-  .logo img { grid-area: 1 / 1; height: 54px; width: auto; transition: opacity 0.4s var(--ease-out); }
+  .logo img { grid-area: 1 / 1; height: 54px; width: auto; transition: opacity 0.4s var(--ease-out), height 0.4s var(--ease-out); }
+  .site-header.has-bg .logo img { height: 44px; }
   .logo-light { opacity: 0; }
-  .site-header.is-hidden-logo .logo { opacity: 0; transform: translateY(-8px); pointer-events: none; }
   .site-header.menu-open .logo { opacity: 1; transform: none; pointer-events: auto; }
   .site-header.menu-open .logo-dark { opacity: 0; }
   .site-header.menu-open .logo-light { opacity: 1; }
@@ -167,6 +184,7 @@ const links = [
   @media (max-width: 860px) {
     .menu { grid-template-columns: 1fr; align-items: start; }
     .logo img { height: 40px; }
+    .site-header.has-bg .logo img { height: 34px; }
     .pill { padding: 0 0.9rem; font-size: 0.95rem; }
   }
   @media (max-width: 400px) {
@@ -186,12 +204,8 @@ const links = [
   const label = document.querySelector<HTMLElement>('[data-menu-label]');
 
   if (header) {
-    const isHome = header.dataset.home === 'true';
     const update = () => {
-      const past = window.scrollY > window.innerHeight * 1.85;
-      header.classList.toggle('is-scrolled', past);
-      // On home, hide the small logo while the big hero is on screen.
-      header.classList.toggle('is-hidden-logo', isHome && !past && window.scrollY > 40);
+      header.classList.toggle('has-bg', window.scrollY > 40);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });

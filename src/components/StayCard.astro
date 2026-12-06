@@ -34,9 +34,8 @@ const H = headingLevel;
 
 <style>
   .link { display: block; text-decoration: none; color: inherit; text-align: center; }
-  .media { position: relative; overflow: hidden; border-radius: 999px 999px 0 0; aspect-ratio: 4 / 4.6; background: var(--bg-alt); transition: border-radius 0.8s var(--ease-out); }
+  .media { position: relative; overflow: hidden; aspect-ratio: 4 / 4.6; background: var(--bg-alt); }
   .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .link:hover .media, .link:focus-visible .media { border-radius: 0; }
   .link:hover img, .link:focus-visible img { transform: scale(1.05); }
   .num {
     position: absolute; left: 50%; bottom: 1rem; translate: -50% 0;

@@ -182,7 +182,6 @@ p { text-wrap: pretty; max-width: 60ch; }
   text-align: center;
   padding: 0.6rem 0.5rem 0.9rem;
 }
-.arch { border-radius: 999px 999px 0 0; overflow: hidden; }
 
 /* ---------- Focus & accessibility ---------- */
 :focus-visible { outline: 2px solid var(--band); outline-offset: 3px; border-radius: 6px; }
