@@ -82,7 +82,7 @@ h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-1); font-weight: 400; letter-spacing: 0.02em; line-height: 1.1; }
 p { text-wrap: pretty; max-width: 60ch; }
 
-/* The signature move: a handwritten word sits just above the capitals.
+/* The signature move: a handwritten word sits on the capitals, just touching them.
    <div class="titled"><p class="script">Feel at home</p><h2>...</h2></div> */
 .script {
   display: block;
@@ -96,7 +96,7 @@ p { text-wrap: pretty; max-width: 60ch; }
   max-width: none;
 }
 .titled { position: relative; }
-.titled .script { position: relative; z-index: 1; margin-bottom: 0.12em; margin-left: -0.05em; pointer-events: none; }
+.titled .script { position: relative; z-index: 1; margin-bottom: -0.08em; margin-left: -0.05em; pointer-events: none; }
 .titled--center { text-align: center; }
 .titled--center .script { margin-left: 0; }
 .on-dark .script, .on-band .script { color: var(--brass); }
