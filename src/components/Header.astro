@@ -126,7 +126,9 @@ const links = [
   .logo img { grid-area: 1 / 1; height: 54px; width: auto; transition: opacity 0.4s var(--ease-out), height 0.4s var(--ease-out); }
   .site-header.has-bg .logo img { height: 44px; }
   .logo-light { opacity: 0; }
-  .site-header.menu-open .logo { opacity: 1; transform: none; pointer-events: auto; }
+  /* Over the home photo the logo turns light; the header background stays off until the hero has passed. */
+  .site-header.on-photo:not(.has-bg) .logo-dark { opacity: 0; }
+  .site-header.on-photo:not(.has-bg) .logo-light { opacity: 1; filter: drop-shadow(0 1px 10px rgba(42, 27, 18, 0.55)); }
   .site-header.menu-open .logo-dark { opacity: 0; }
   .site-header.menu-open .logo-light { opacity: 1; }
 
@@ -205,10 +207,14 @@ const links = [
 
   if (header) {
     const update = () => {
-      header.classList.toggle('has-bg', window.scrollY > 40);
+      // On home the background only appears once the hero section has scrolled past.
+      const hero = document.querySelector<HTMLElement>('[data-hero]');
+      const past = hero ? hero.getBoundingClientRect().bottom <= header.offsetHeight : window.scrollY > 40;
+      header.classList.toggle('has-bg', past);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
   }
 
   if (header && toggle && menu) {

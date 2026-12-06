@@ -82,16 +82,31 @@ function hero() {
     const cy0 = h / 2 + (small() ? 20 : 40);
     return { w, h, r0, cy0, r1: Math.hypot(w / 2, h / 2) + 2 };
   };
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const logo = header?.querySelector<HTMLElement>('[data-logo]');
   const state = { p: 0 };
+  // The logo switches to its light version while the photo sits behind it.
+  const checkLogo = (r: number, cy: number, w: number) => {
+    if (!header || !logo) return;
+    const box = logo.getBoundingClientRect();
+    const stageTop = stage.getBoundingClientRect().top;
+    const lx = box.left + box.width / 2 - w / 2;
+    const ly = box.top + box.height / 2 - (stageTop + cy);
+    const covered = Math.hypot(lx, ly) < r - box.height / 2;
+    const heroBottom = heroEl.getBoundingClientRect().bottom;
+    header.classList.toggle('on-photo', covered && heroBottom > box.bottom);
+  };
   const draw = () => {
     const { w, h, r0, cy0, r1 } = geometry();
     const p = state.p;
     const r = r0 + (r1 - r0) * p;
     const cy = cy0 + (h / 2 - cy0) * p;
     media.style.clipPath = `circle(${r}px at ${w / 2}px ${cy}px)`;
+    checkLogo(r, cy, w);
   };
   draw();
   window.addEventListener('resize', draw);
+  window.addEventListener('scroll', draw, { passive: true });
 
   // Entrance: the circle rises, the capitals lift and the script writes in.
   gsap.timeline({ defaults: { ease: 'expo.out' } })
@@ -102,12 +117,15 @@ function hero() {
     .from('[data-hero-fade]', { y: 20, autoAlpha: 0, duration: 1, stagger: 0.1 }, 1.1);
 
   gsap.timeline({
-    scrollTrigger: { trigger: heroEl, start: 'top top', end: '+=90%', pin: stage, scrub: 0.6, anticipatePin: 1 },
+    scrollTrigger: { trigger: heroEl, start: 'top top', end: '+=100%', pin: stage, scrub: 0.5, anticipatePin: 1 },
   })
-    .to(state, { p: 1, ease: 'power1.inOut', onUpdate: draw }, 0)
-    .fromTo('[data-hero-img]', { scale: 1.12 }, { scale: 1, ease: 'none', immediateRender: false }, 0)
-    .to('[data-hero-copy]', { scale: small() ? 1.08 : 1.3, y: () => -window.innerHeight * 0.12, ease: 'power1.inOut' }, 0)
-    .to('.badge', { autoAlpha: 0, ease: 'none', duration: 0.3 }, 0);
+    // The circle opens from the first bit of scroll and reveals the whole photo,
+    // then holds full screen for a moment before the page moves on.
+    .to(state, { p: 1, ease: 'power2.out', duration: 0.7, onUpdate: draw }, 0)
+    .fromTo('[data-hero-img]', { scale: 1.12 }, { scale: 1, ease: 'power2.out', duration: 0.7, immediateRender: false }, 0)
+    .to('[data-hero-copy]', { scale: small() ? 1.08 : 1.25, ease: 'power2.out', duration: 0.7 }, 0)
+    .to('.badge', { autoAlpha: 0, ease: 'none', duration: 0.15 }, 0)
+    .to({}, { duration: 0.3 });
 }
 
 /** Inner pages: the round photo grows to fill its frame as it scrolls into view. */
