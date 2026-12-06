@@ -2,6 +2,8 @@
 
 Multi-property website for Marvelous Living serviced apartments, Bengaluru.
 
+**This branch is the alternate "Garden City" design**, built to compare against the beige/olive redesign. Same content and photos; new palette (limestone, slate, eucalyptus, brass), type (Antonio capitals, Ms Madi script, Jost body), layouts and motion: an arched hero that opens out to full screen on scroll, a parallax photo collage, printed-photo stacks, a scroll-driven marquee band, and a floating Menu / Book / WhatsApp set.
+
 Built with [Astro](https://astro.build), [GSAP](https://gsap.com) (ScrollTrigger, SplitText) and [Lenis](https://lenis.darkroom.engineering) smooth scrolling. Page-to-page morphs use the browser's native View Transitions.
 
 ## Run it

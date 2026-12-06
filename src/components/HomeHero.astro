@@ -1,145 +1,121 @@
 ---
 import { site } from '../data/site';
-import '@fontsource-variable/cormorant-garamond/wght.css';
-import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+const badge = 'Scroll to discover · Scroll to discover · ';
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
-  <div class="hero-media" data-hero-media>
-    <img
-      class="slide is-active"
-      src="/images/hero-living.webp"
-      srcset="/images/hero-living-1000.webp 1000w, /images/hero-living.webp 2000w"
-      sizes="(max-width: 760px) 100vw, 56vw"
-      alt="Cassia's living room: a blush sofa against a patterned feature wall, gold nesting tables and a blue front door"
-      width="2000"
-      height="1125"
-      fetchpriority="high"
-      decoding="async"
-    />
-  </div>
-
-  <div class="hero-grid">
-    <h1 id="hero-title" class="hero-title">
-      <span class="visually-hidden">Marvelous Living, {site.tagline.toLowerCase()}</span>
-      <span class="word word--top" aria-hidden="true" data-hero-word="left"><span data-hero-rise>Marvelous</span></span>
-      <span class="word word--bottom" aria-hidden="true" data-hero-word="right"><span data-hero-rise><em>Living</em></span></span>
-    </h1>
-
-    <div class="hero-copy" data-hero-fade>
-      <p class="hero-kicker">Between work &amp; rest</p>
-      <p class="hero-lead">Whole homes in Bengaluru for short and medium stays. Quiet, lived-in and set up for staying a while.</p>
-      <a class="btn hero-cta" href="/stays">Explore our stays <span class="arrow" aria-hidden="true">→</span></a>
+  <div class="hero-stage" data-hero-stage>
+    <div class="hero-media" data-hero-media>
+      <img
+        src="/images/hero-living.webp"
+        srcset="/images/hero-living-1000.webp 1000w, /images/hero-living.webp 2000w"
+        sizes="100vw"
+        alt="Cassia's living room: a blush sofa against a patterned feature wall, gold nesting tables and a blue front door"
+        width="2000"
+        height="1125"
+        fetchpriority="high"
+        decoding="async"
+        data-hero-img
+      />
+      <div class="hero-shade" aria-hidden="true"></div>
     </div>
+
+    <div class="hero-copy" data-hero-copy>
+      <h1 id="hero-title" class="hero-title">
+        <span class="visually-hidden">Marvelous Living: {site.tagline}</span>
+        <span aria-hidden="true" class="hero-caps">
+          <span class="line"><span data-hero-rise>A city home</span></span>
+          <span class="line"><span data-hero-rise>in Bengaluru</span></span>
+        </span>
+        <span aria-hidden="true" class="hero-script" data-hero-script>Marvelous Living</span>
+      </h1>
+      <p class="hero-lead" data-hero-fade>Whole apartments for short and medium stays, set up for working, resting and staying a while.</p>
+    </div>
+
+    <a class="badge" href="#intro" data-hero-fade>
+      <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
+        <text><textPath href="#badge-circle">{badge}</textPath></text>
+      </svg>
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span class="visually-hidden">Scroll to discover</span>
+    </a>
   </div>
 </section>
 
 <style>
-  /* Split hero: the copy on beige at the left, Cassia's living room
-     in a softly rounded panel on the right. */
+  /* An arched window onto Cassia's living room. On scroll the arch opens out
+     until the room fills the screen (see hero() in motion.ts). */
   .hero {
-    --hero-bg: #f9eddf;
+    --arch-w: min(36vw, 500px);
+    --it: clamp(5.5rem, 10vh, 7rem);
+    --ib: 0px;
+    --ix: calc((100% - var(--arch-w)) / 2);
+    --r: calc(var(--arch-w) / 2);
     position: relative;
-    min-height: 100svh;
-    color: var(--ink);
-    background: var(--hero-bg);
-    overflow: clip;
-    isolation: isolate;
   }
+  .hero-stage { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
   .hero-media {
     position: absolute;
-    top: clamp(5.5rem, 9vw, 7rem);
-    right: var(--gutter);
-    bottom: clamp(1.5rem, 3vw, 2.5rem);
-    width: 56%;
-    z-index: -1;
-    overflow: hidden;
-    border-radius: 999px 24px 24px 24px;
+    inset: 0;
+    clip-path: inset(var(--it) var(--ix) var(--ib) var(--ix) round var(--r) var(--r) 0 0);
+    background: var(--band);
   }
-  .slide {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 22% 60%;
-  }
-
-  .hero-grid {
-    position: relative;
-    min-height: 100svh;
-    display: grid;
-    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto auto 1.2fr;
-    padding: clamp(6.5rem, 11vw, 8.5rem) var(--gutter) clamp(2rem, 5vw, 4rem);
-  }
-
-  .hero-title { display: contents; color: inherit; }
-  .word {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-    font-family: 'Cormorant Garamond Variable', var(--font-display);
-    font-weight: 300;
-    font-variation-settings: normal;
-    font-size: clamp(2.4rem, 4.4vw, 5.5rem);
-    line-height: 1;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .word > span { display: inline-block; }
-  .word--top { grid-column: 1; grid-row: 2; justify-self: start; }
-  .word--bottom {
-    grid-column: 1; grid-row: 3;
-    justify-self: start;
-    padding-left: 2.2em;
-    margin-top: -0.12em;
-  }
-  .word em {
-    font-style: italic;
-    font-weight: 400;
-    text-transform: none;
-    letter-spacing: 0.01em;
-    font-size: 1.2em;
-    color: var(--rust);
-  }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 34, 32, 0.15) 30%, rgba(23, 34, 32, 0.55) 100%); }
 
   .hero-copy {
-    grid-column: 1; grid-row: 4;
-    max-width: 27rem;
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    position: absolute;
+    inset: auto 0 clamp(7rem, 20vh, 11rem) 0;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    color: var(--ink-on-dark);
+    padding-inline: var(--gutter);
+    pointer-events: none;
   }
-  .hero-kicker {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: var(--step-1);
-    line-height: 1.2;
-    color: var(--rust);
+  .hero-title { color: inherit; display: grid; justify-items: center; }
+  .hero-caps { display: grid; font-size: clamp(2.6rem, 4.2vw, 4.6rem); line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
+  .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  .line > span { display: inline-block; }
+  .hero-script {
+    order: 2;
+    margin-top: -0.38em;
+    font-family: var(--font-script);
+    font-size: clamp(3.4rem, 6.2vw, 6.8rem);
+    line-height: 1;
+    text-transform: none;
+    color: var(--brass);
+    rotate: -4deg;
+    text-shadow: 0 2px 24px rgba(23, 34, 32, 0.35);
   }
-  .hero-lead {
-    margin-top: 0.6rem;
-    font-size: var(--step-0);
-    line-height: 1.6;
-    color: var(--ink);
-    max-width: 34ch;
-  }
-  .hero-cta { margin-top: 1.5rem; }
-  .hero-cta .arrow { transition: transform 0.4s var(--ease-out); }
-  .hero-cta:hover .arrow { transform: translateX(6px); }
+  .hero-lead { margin-top: 1rem; max-width: 30ch; font-size: var(--step--1); color: color-mix(in srgb, var(--ink-on-dark) 88%, transparent); }
 
-  /* Phones: copy on the beige background, the scene as a band below it. */
+  .badge {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    width: 108px;
+    height: 108px;
+    translate: -50% 0;
+    color: var(--ink-on-dark);
+    border-radius: 50%;
+  }
+  .badge svg { width: 100%; height: 100%; animation: spin 18s linear infinite; overflow: visible; }
+  .badge text { font-family: var(--font-caps); font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; fill: currentColor; }
+  .badge-dot { position: absolute; inset: 50% auto auto 50%; width: 30px; height: 30px; translate: -50% -50%; border-radius: 50%; border: 1px solid currentColor; }
+  .badge-dot::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 4px; height: 4px; translate: -50% -50%; border-radius: 50%; background: currentColor; animation: bob 2.2s ease-in-out infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes bob { 50% { translate: -50% 40%; } }
+
   @media (max-width: 760px) {
-    .hero { min-height: auto; display: flex; flex-direction: column; }
-    .hero-media { position: relative; inset: auto; width: auto; z-index: 0; order: 2; aspect-ratio: 4 / 3; margin: 0 var(--gutter) 1.5rem; border-radius: 160px 20px 20px 20px; }
-    .slide { object-position: 45% 60%; }
-    .hero-grid {
-      min-height: auto;
-      grid-template-columns: 1fr;
-      grid-template-rows: auto;
-      padding-top: 6.5rem;
-      padding-bottom: 1rem;
-    }
-    .word--top, .word--bottom { grid-row: auto; }
-    .hero-copy { grid-row: auto; }
-    .word { font-size: 11.2vw; letter-spacing: 0.1em; }
+    .hero { --arch-w: calc(100vw - 2 * var(--gutter)); --it: 5rem; }
+    .hero-caps { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+    .hero-script { font-size: clamp(3rem, 15vw, 4.4rem); }
+    .hero-copy { bottom: 8.5rem; }
+    .badge { width: 92px; height: 92px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .badge svg, .badge-dot::after { animation: none; }
   }
 </style>

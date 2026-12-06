@@ -1,15 +1,17 @@
 ---
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/antonio';
+import '@fontsource-variable/jost';
+import '@fontsource-variable/jost/wght-italic.css';
+import '@fontsource/ms-madi';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 
 interface Props {
   title: string;
   description: string;
-  /** Home has its own big wordmark, so the header logo starts hidden there. */
+  /** Home opens on a full-screen photo, so the header starts light there. */
   home?: boolean;
 }
 const { title, description, home = false } = Astro.props;
@@ -24,7 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#FAF1E4" />
+    <meta name="theme-color" content="#ECE7DF" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -38,6 +40,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <WhatsAppFloat />
     <script>
       import '../scripts/motion.ts';
     </script>

@@ -1,15 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import StayCard from '../../components/StayCard.astro';
+import LeafShadow from '../../components/LeafShadow.astro';
 import { properties } from '../../data/properties';
 ---
 
 <Base title="Stays | Marvelous Living, Bengaluru" description="Browse our serviced apartments in Bengaluru: whole homes with a kitchen, workspace and fast WiFi.">
   <section class="section head">
-    <div class="container">
-      <p class="eyebrow">Stays</p>
-      <h1 class="title" data-split>Homes with <em class="accent">room to settle in</em></h1>
-      <p class="lead">Every stay is a whole apartment with a kitchen, a proper workspace and a host on WhatsApp. Pick a home, then book on Airbnb or message us.</p>
+    <LeafShadow />
+    <div class="container inner">
+      <div class="titled titled--center">
+        <p class="script" data-script aria-hidden="true">Choose your home</p>
+        <h1 class="title" data-split>Homes with room to settle in</h1>
+      </div>
+      <p class="lead" data-reveal>Every stay is a whole apartment with a kitchen, a proper workspace and a host on WhatsApp. Pick a home, then book on Airbnb or message us.</p>
     </div>
   </section>
   <section class="section list" aria-label="All stays">
@@ -20,10 +24,12 @@ import { properties } from '../../data/properties';
 </Base>
 
 <style>
-  .head { padding-top: clamp(8rem, 16vw, 12rem); padding-bottom: 2rem; }
-  .title { font-size: var(--step-4); margin-block: 1rem 1.5rem; max-width: 14ch; }
-  .list { padding-top: 2rem; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 4vw, 3rem); }
-  .grid > :global(:nth-child(even)) { margin-top: clamp(0rem, 8vw, 7rem); }
+  .head { position: relative; overflow: clip; padding-top: clamp(8rem, 16vw, 12rem); padding-bottom: 2rem; }
+  .inner { position: relative; display: grid; justify-items: center; text-align: center; gap: 2rem; }
+  .title { font-size: var(--step-4); max-width: 13ch; margin-inline: auto; }
+  .lead { margin-inline: auto; }
+  .list { padding-top: 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 1040px; }
+  .grid > :global(:nth-child(even)) { margin-top: clamp(0rem, 12vw, 10rem); }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .grid > :global(:nth-child(even)) { margin-top: 0; } }
 </style>
