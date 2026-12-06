@@ -44,20 +44,14 @@ const badge = 'Scroll to discover · Scroll to discover · ';
 </section>
 
 <style>
-  /* A tall framed window onto Cassia's living room. On scroll it opens out
+  /* A round window onto Cassia's living room. On scroll the circle grows
      until the room fills the screen (see hero() in motion.ts). */
-  .hero {
-    --arch-w: min(36vw, 500px);
-    --it: clamp(5.5rem, 10vh, 7rem);
-    --ib: 0px;
-    --ix: calc((100% - var(--arch-w)) / 2);
-    position: relative;
-  }
+  .hero { position: relative; }
   .hero-stage { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
   .hero-media {
     position: absolute;
     inset: 0;
-    clip-path: inset(var(--it) var(--ix) var(--ib) var(--ix));
+    clip-path: circle(min(calc(50svh - 80px), 25vw, 320px) at 50% calc(50% + 40px));
     background: var(--band);
   }
   .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
@@ -65,9 +59,10 @@ const badge = 'Scroll to discover · Scroll to discover · ';
 
   .hero-copy {
     position: absolute;
-    inset: auto 0 clamp(7rem, 20vh, 11rem) 0;
+    inset: 80px 0 0 0;
     display: grid;
     justify-items: center;
+    align-content: center;
     text-align: center;
     color: var(--ink-on-dark);
     padding-inline: var(--gutter);
@@ -97,8 +92,10 @@ const badge = 'Scroll to discover · Scroll to discover · ';
     width: 108px;
     height: 108px;
     translate: -50% 0;
-    color: var(--ink-on-dark);
+    color: var(--ink);
+    background: var(--bg);
     border-radius: 50%;
+    box-shadow: 0 8px 24px -12px rgba(42, 27, 18, 0.4);
   }
   .badge svg { width: 100%; height: 100%; animation: spin 18s linear infinite; overflow: visible; }
   .badge text { font-family: var(--font-caps); font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; fill: currentColor; }
@@ -108,10 +105,11 @@ const badge = 'Scroll to discover · Scroll to discover · ';
   @keyframes bob { 50% { translate: -50% 40%; } }
 
   @media (max-width: 760px) {
-    .hero { --arch-w: calc(100vw - 2 * var(--gutter)); --it: 5rem; }
-    .hero-caps { font-size: clamp(2.4rem, 11vw, 3.4rem); }
-    .hero-script { font-size: clamp(3rem, 15vw, 4.4rem); }
-    .hero-copy { bottom: 8.5rem; }
+    .hero-media { clip-path: circle(calc(50vw - var(--gutter)) at 50% calc(50% + 20px)); }
+    .hero-copy { inset-block-start: 40px; }
+    .hero-caps { font-size: clamp(2rem, 9.5vw, 2.8rem); }
+    .hero-script { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+    .hero-lead { display: none; }
     .badge { width: 92px; height: 92px; }
   }
   @media (prefers-reduced-motion: reduce) {

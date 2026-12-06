@@ -182,10 +182,9 @@ const facts = [
   .title { font-size: var(--step-giant); line-height: 0.9; }
   .sub { margin: 1.25rem auto 0; font-size: var(--step-1); font-weight: 300; color: var(--ink-soft); }
 
-  /* The main photo starts narrow and opens out to the page width on scroll;
+  /* The main photo starts as a circle and grows to the page width on scroll;
      two printed photos are pinned to its corners. */
   .hero {
-    --ix: 26%;
     position: relative;
     width: min(100% - 2 * var(--gutter), 1400px);
     margin: clamp(2.5rem, 6vw, 5rem) auto 0;
@@ -194,7 +193,7 @@ const facts = [
     height: min(86vh, 820px);
     overflow: hidden;
     background: var(--bg-alt);
-    clip-path: inset(0 var(--ix) 0 var(--ix));
+    clip-path: circle(min(43vh, 410px, 45vw) at 50% 50%);
   }
   .hero-main img { width: 100%; height: 100%; object-fit: cover; }
   .hero-print { position: absolute; width: clamp(140px, 17vw, 250px); z-index: 2; }
@@ -265,7 +264,6 @@ const facts = [
     .book-rating, .book-note { display: none; }
     :global(body) { padding-bottom: 5rem; }
     :global([data-wa-float]) { display: none !important; }
-    .hero { --ix: 8%; }
     .hero-main { height: 62vh; }
     .hero-print { width: 32vw; }
     .hero-print--0 { left: 0; top: auto; bottom: -4%; }

@@ -67,7 +67,7 @@ function revealBlocks() {
   });
 }
 
-/** Home hero: the framed window opens out until the room fills the screen. */
+/** Home hero: the round window grows until the room fills the screen. */
 function hero() {
   const heroEl = document.querySelector<HTMLElement>('[data-hero]');
   const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
@@ -78,20 +78,22 @@ function hero() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     const gutter = Math.min(Math.max(16, w * 0.04), 40);
-    const arch = small() ? w - 2 * gutter : Math.min(w * 0.36, 500);
-    const top = small() ? 80 : Math.min(Math.max(88, h * 0.1), 112);
-    return { side: (w - arch) / 2, top };
+    const r0 = small() ? w / 2 - gutter : Math.min(h / 2 - 80, w * 0.25, 320);
+    const cy0 = h / 2 + (small() ? 20 : 40);
+    return { w, h, r0, cy0, r1: Math.hypot(w / 2, h / 2) + 2 };
   };
   const state = { p: 0 };
   const draw = () => {
-    const { side, top } = geometry();
-    const q = 1 - state.p;
-    media.style.clipPath = `inset(${top * q}px ${side * q}px 0px ${side * q}px)`;
+    const { w, h, r0, cy0, r1 } = geometry();
+    const p = state.p;
+    const r = r0 + (r1 - r0) * p;
+    const cy = cy0 + (h / 2 - cy0) * p;
+    media.style.clipPath = `circle(${r}px at ${w / 2}px ${cy}px)`;
   };
   draw();
   window.addEventListener('resize', draw);
 
-  // Entrance: the window rises, the capitals lift and the script writes in.
+  // Entrance: the circle rises, the capitals lift and the script writes in.
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from(media, { yPercent: 12, autoAlpha: 0, duration: 1.6 }, 0)
     .from('[data-hero-img]', { scale: 1.35, duration: 2.6 }, 0)
@@ -108,15 +110,18 @@ function hero() {
     .to('.badge', { autoAlpha: 0, ease: 'none', duration: 0.3 }, 0);
 }
 
-/** Inner pages: the framed photo opens out to full width as it scrolls into view. */
+/** Inner pages: the round photo grows to fill its frame as it scrolls into view. */
 function expand() {
   document.querySelectorAll<HTMLElement>('[data-expand]').forEach((wrap) => {
     const media = wrap.querySelector<HTMLElement>('figure');
     if (!media) return;
     const state = { p: 0 };
     const draw = () => {
-      const side = (window.matchMedia('(max-width: 960px)').matches ? 8 : 26) * (1 - state.p);
-      media.style.clipPath = `inset(0 ${side}% 0 ${side}%)`;
+      const w = media.clientWidth;
+      const h = media.clientHeight;
+      const r0 = Math.min(h, w * 0.9) / 2;
+      const r1 = Math.hypot(w / 2, h / 2) + 2;
+      media.style.clipPath = `circle(${r0 + (r1 - r0) * state.p}px at 50% 50%)`;
     };
     draw();
     window.addEventListener('resize', draw);
