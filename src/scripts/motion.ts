@@ -16,6 +16,7 @@ function smoothScroll() {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
+  window.addEventListener('site:top', () => lenis.scrollTo(0, { duration: 1.6 }));
   window.addEventListener('menu:open', () => lenis.stop());
   window.addEventListener('menu:close', () => lenis.start());
   return lenis;
@@ -124,7 +125,7 @@ function hero() {
     .to(state, { p: 1, ease: 'power2.out', duration: 0.7, onUpdate: draw }, 0)
     .fromTo('[data-hero-img]', { scale: 1.12 }, { scale: 1, ease: 'power2.out', duration: 0.7, immediateRender: false }, 0)
     .to('[data-hero-copy]', { scale: small() ? 1.08 : 1.25, ease: 'power2.out', duration: 0.7 }, 0)
-    .to('.badge', { autoAlpha: 0, ease: 'none', duration: 0.15 }, 0)
+    .fromTo('.badge', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.15, immediateRender: false }, 0)
     .to({}, { duration: 0.3 });
 }
 
@@ -244,7 +245,10 @@ function stamps() {
 }
 
 function init() {
-  if (reduced.matches) return;
+  if (reduced.matches) {
+    window.addEventListener('site:top', () => window.scrollTo(0, 0));
+    return;
+  }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   smoothScroll();
   hero();
@@ -259,6 +263,8 @@ function init() {
   scrollTurns();
   counters();
   stamps();
+  // Recalculate pin and trigger positions once every image has its final size.
+  window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 
 if (document.fonts?.ready) {

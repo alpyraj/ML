@@ -71,6 +71,14 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...s
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <Analytics />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {home && (
+      <script is:inline>
+        // Home always opens at the top: the pinned hero can't be laid out
+        // correctly if the browser restores a mid-page scroll position.
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (!location.hash) window.scrollTo(0, 0);
+      </script>
+    )}
   </head>
   <body data-home={home ? 'true' : undefined}>
     <a class="skip-link" href="#main">Skip to main content</a>

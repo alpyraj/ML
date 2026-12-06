@@ -218,6 +218,17 @@ const links = [
     window.addEventListener('resize', update);
   }
 
+  // On home, the logo glides back to the top instead of reloading the page.
+  const logoLink = document.querySelector<HTMLAnchorElement>('[data-logo]');
+  if (header?.dataset.home === 'true' && logoLink) {
+    logoLink.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('site:top'));
+      document.getElementById('main')?.focus({ preventScroll: true });
+    });
+  }
+
   if (header && toggle && menu) {
     const outside = () => [document.querySelector('main'), document.querySelector('footer'), document.querySelector('.skip-link'), document.querySelector('[data-wa-float]')];
     const setOpen = (open: boolean) => {
