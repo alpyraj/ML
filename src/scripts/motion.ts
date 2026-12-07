@@ -17,6 +17,10 @@ function smoothScroll() {
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
   window.addEventListener('site:top', () => lenis.scrollTo(0, { duration: 1.6 }));
+  window.addEventListener('site:goto', (e) => {
+    const el = target((e as CustomEvent<string>).detail);
+    if (el) lenis.scrollTo(el, { duration: 1.6, onComplete: () => ScrollTrigger.update() });
+  });
   window.addEventListener('menu:open', () => lenis.stop());
   window.addEventListener('menu:close', () => lenis.start());
   return lenis;
@@ -244,13 +248,42 @@ function stamps() {
   });
 }
 
+/** The element a #hash points at, if it is on this page. */
+function target(hash?: string | null) {
+  if (!hash || hash.length < 2) return null;
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Home is always laid out from the top, because the pinned hero is measured
+ * there. A link that arrived with a #section is followed only afterwards.
+ */
+function arrive(go: (el: HTMLElement) => void) {
+  const hash = (window as { __mlHash?: string }).__mlHash;
+  if (!hash) return;
+  delete (window as { __mlHash?: string }).__mlHash;
+  const run = () => {
+    history.replaceState(history.state, '', location.pathname + location.search + hash);
+    const el = target(hash);
+    if (el) requestAnimationFrame(() => go(el));
+  };
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run, { once: true });
+}
+
 function init() {
   if (reduced.matches) {
     window.addEventListener('site:top', () => window.scrollTo(0, 0));
+    window.addEventListener('site:goto', (e) => target((e as CustomEvent<string>).detail)?.scrollIntoView());
+    arrive((el) => el.scrollIntoView());
     return;
   }
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  smoothScroll();
+  const lenis = smoothScroll();
   hero();
   expand();
   revealLines();
@@ -264,7 +297,13 @@ function init() {
   counters();
   stamps();
   // Recalculate pin and trigger positions once every image has its final size.
-  window.addEventListener('load', () => ScrollTrigger.refresh());
+  const settle = () => ScrollTrigger.refresh();
+  if (document.readyState === 'complete') settle();
+  else window.addEventListener('load', settle, { once: true });
+  arrive((el) => {
+    lenis.scrollTo(el, { immediate: true, force: true });
+    ScrollTrigger.update();
+  });
 }
 
 if (document.fonts?.ready) {

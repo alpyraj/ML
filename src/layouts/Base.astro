@@ -75,8 +75,14 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...s
       <script is:inline>
         // Home always opens at the top: the pinned hero can't be laid out
         // correctly if the browser restores a mid-page scroll position.
+        // A section link such as /#faq is held back until the motion has been
+        // laid out at the top, then the page glides there (see motion.ts).
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        if (!location.hash) window.scrollTo(0, 0);
+        if (location.hash.length > 1) {
+          window.__mlHash = location.hash;
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        window.scrollTo(0, 0);
       </script>
     )}
   </head>
