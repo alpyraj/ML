@@ -6,8 +6,8 @@ const badge = 'Scroll to discover · Scroll to discover · ';
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero-stage" data-hero-stage>
     <div class="hero-backdrop" aria-hidden="true" data-backdrop>
-      <img class="bd-left" src="/hero-bg/sprig-left.svg" alt="" width="600" height="900" decoding="async" />
-      <img class="bd-right" src="/hero-bg/sprig-right.svg" alt="" width="600" height="900" decoding="async" />
+      <img class="bd-left" src="/hero-bg/sprig-left.svg" alt="" width="600" height="900" decoding="async" data-bd-img />
+      <img class="bd-right" src="/hero-bg/sprig-right.svg" alt="" width="600" height="900" decoding="async" data-bd-img />
     </div>
     <div class="hero-media" data-hero-media>
       <img
@@ -46,6 +46,16 @@ const badge = 'Scroll to discover · Scroll to discover · ';
     </a>
   </div>
 </section>
+
+<script>
+  // Preview other sprig styles with ?bg=olive|fern|euca|bloom
+  const bg = new URLSearchParams(location.search).get('bg');
+  if (bg && /^(olive|fern|euca|bloom)$/.test(bg)) {
+    document.querySelectorAll<HTMLImageElement>('[data-bd-img]').forEach((img) => {
+      img.src = img.src.replace('sprig-', `${bg}-`);
+    });
+  }
+</script>
 
 <style>
   /* A round window onto Cassia's living room. On scroll the circle grows
