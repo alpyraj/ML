@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { properties } from '../data/properties';
 import { site } from '../data/site';
+import Olive from '../components/Olive.astro';
 ---
 
 <Base title="Page not found | Marvelous Living" description="This page doesn't exist. Find our serviced apartments in Bengaluru." noindex>
-  <section class="section nf">
+  <section class="section nf has-olive">
+    <Olive place="tl" angle={25} seed={1} />
+    <Olive place="br" line angle={200} seed={4} size={280} />
     <div class="container inner">
       <div class="titled titled--center">
         <p class="script" aria-hidden="true">Oops</p>

@@ -1,9 +1,12 @@
 ---
+import Olive from './Olive.astro';
+
 interface Props { items: { q: string; a: string }[]; id?: string; title?: string }
 const { items, id = 'faq', title = 'Questions, answered' } = Astro.props;
 ---
 
-<section class="section faq" id={id} aria-labelledby={`${id}-title`}>
+<section class="section faq has-olive" id={id} aria-labelledby={`${id}-title`}>
+  <Olive place="br" line angle={195} seed={5} size={300} />
   <div class="container grid">
     <div class="intro titled">
       <p class="script" data-script aria-hidden="true">Good to know</p>

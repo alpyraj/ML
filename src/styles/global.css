@@ -222,3 +222,8 @@ p { text-wrap: pretty; max-width: 60ch; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Sections that carry a gold olive branch (see Olive.astro): the branch sits
+   behind the content and never widens the page. */
+.has-olive { position: relative; overflow-x: clip; }
+.has-olive > :not(.olive):not(.leaves) { position: relative; z-index: 1; }

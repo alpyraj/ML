@@ -4,6 +4,7 @@ import StayCard from '../../components/StayCard.astro';
 import LeafShadow from '../../components/LeafShadow.astro';
 import { properties } from '../../data/properties';
 import { breadcrumbs, stayList } from '../../data/schema';
+import Olive from '../../components/Olive.astro';
 ---
 
 <Base
@@ -11,8 +12,10 @@ import { breadcrumbs, stayList } from '../../data/schema';
   description="Compare our 1 BHK serviced apartments in Bengaluru. Each has a full kitchen, workspace and fast WiFi. Book on Airbnb or WhatsApp us."
   schema={[stayList(properties), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Stays', path: '/stays/' }])]}
 >
-  <section class="section head">
+  <section class="section head has-olive">
     <LeafShadow />
+    <Olive place="tl" angle={22} seed={7} />
+    <Olive place="br" line angle={200} seed={3} size={260} />
     <div class="container inner">
       <div class="titled titled--center">
         <p class="script" data-script aria-hidden="true">Choose your home</p>

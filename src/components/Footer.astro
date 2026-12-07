@@ -1,10 +1,12 @@
 ---
 import { site } from '../data/site';
 import { properties } from '../data/properties';
+import Olive from './Olive.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer on-dark">
+<footer class="footer on-dark has-olive">
+  <Olive place="tr" line dark angle={160} seed={6} size={380} />
   <div class="container">
     <p class="sign-off" aria-hidden="true">
       <span class="caps" data-split>Make Bengaluru feel like</span>

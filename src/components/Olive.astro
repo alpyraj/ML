@@ -1,0 +1,65 @@
+---
+/**
+ * A slim gold olive branch, the same drawing as the home hero backdrop.
+ * Purely decorative. Place it with `place` (a corner) and tune it with
+ * `size`, `angle` and `flip`; `line` draws it in outline.
+ */
+interface Props {
+  place?: 'tl' | 'tr' | 'bl' | 'br';
+  size?: number;
+  angle?: number;
+  flip?: boolean;
+  line?: boolean;
+  berries?: boolean;
+  dark?: boolean;
+  seed?: number;
+  class?: string;
+}
+const { place = 'tr', size = 320, angle = 0, flip = false, line = false, berries = true, dark = false, seed = 1, class: cls } = Astro.props;
+
+const G = '#d9b27a';
+const fill = line ? 'none' : seed % 2 ? '#ecd9b6' : '#f0e0c2';
+const stroke = line ? G : 'none';
+const L = 330;
+let s = seed * 9301 + 49297;
+const rand = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const leaf = (sz: number) =>
+  `M0 0 C${sz * 0.2} ${-sz * 0.22}, ${sz * 0.8} ${-sz * 0.22}, ${sz} 0 C${sz * 0.8} ${sz * 0.22}, ${sz * 0.2} ${sz * 0.22}, 0 0Z`;
+const n = 9;
+const leaves = Array.from({ length: n }, (_, k) => {
+  const i = k + 1;
+  const t = i / (n + 1);
+  const x = t * L;
+  const y = -Math.sin(t * Math.PI) * L * 0.05;
+  const side = i % 2 ? 1 : -1;
+  return {
+    d: leaf(48 * (1 - t * 0.35)),
+    tr: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-35 * side + (rand() * 16 - 8)).toFixed(0)})`,
+    berry: berries && i % 3 === 0 ? { cx: x + 6, cy: y + side * 14 } : null,
+  };
+});
+---
+
+<div
+  class:list={['olive', `olive--${place}`, { 'olive--dark': dark }, cls]}
+  style={`--olive-size:${size}px;--olive-angle:${angle}deg;--olive-flip:${flip ? -1 : 1}`}
+  aria-hidden="true"
+  data-speed="0.9"
+>
+  <svg viewBox="-10 -70 400 140" focusable="false">
+    <path d={`M0 0 Q${L / 2} ${-L * 0.1} ${L} 0`} fill="none" stroke={G} stroke-width="1.3" />
+    {leaves.map((l) => <path transform={l.tr} d={l.d} fill={fill} stroke={stroke} stroke-width="1.1" />)}
+    {leaves.map((l) => l.berry && <ellipse cx={l.berry.cx} cy={l.berry.cy} rx="6" ry="8" fill={G} opacity="0.7" />)}
+  </svg>
+</div>
+
+<style>
+  .olive { position: absolute; z-index: 0; width: var(--olive-size); pointer-events: none; opacity: 0.85; }
+  .olive svg { display: block; width: 100%; height: auto; overflow: visible; transform: rotate(var(--olive-angle)) scaleX(var(--olive-flip)); }
+  .olive--dark { opacity: 0.32; }
+  .olive--tl { top: 2.5rem; left: -2rem; }
+  .olive--tr { top: 2.5rem; right: -2rem; }
+  .olive--bl { bottom: 2.5rem; left: -2rem; }
+  .olive--br { bottom: 2.5rem; right: -2rem; }
+  @media (max-width: 760px) { .olive { width: calc(var(--olive-size) * 0.6); } }
+</style>

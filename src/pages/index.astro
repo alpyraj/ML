@@ -6,6 +6,7 @@ import LeafShadow from '../components/LeafShadow.astro';
 import { properties } from '../data/properties';
 import { site } from '../data/site';
 import { website, stayList, faqPage } from '../data/schema';
+import Olive from '../components/Olive.astro';
 
 const [cassia, aurelia] = properties;
 const marquee = ['Serviced apartments', 'Fast WiFi', 'Full kitchens', 'A real host', 'Long stays', 'Bengaluru'];
@@ -27,8 +28,9 @@ const pillarPhotos = [
   <HomeHero />
 
   <!-- INTRO -->
-  <section class="section intro" id="intro" aria-labelledby="intro-title">
+  <section class="section intro has-olive" id="intro" aria-labelledby="intro-title">
     <LeafShadow />
+    <Olive place="bl" angle={-18} seed={2} />
     <div class="container intro-grid">
       <div class="intro-copy">
         <div class="titled">
@@ -46,7 +48,8 @@ const pillarPhotos = [
   </section>
 
   <!-- STAYS COLLAGE -->
-  <section class="section stays" id="stays" aria-labelledby="stays-title">
+  <section class="section stays has-olive" id="stays" aria-labelledby="stays-title">
+    <Olive place="tr" line angle={165} seed={3} size={280} />
     <div class="container">
       <div class="titled titled--center">
         <p class="script" data-script aria-hidden="true">Discover</p>
@@ -85,7 +88,8 @@ const pillarPhotos = [
   </section>
 
   <!-- BAND: MARQUEE + PILLARS + PROOF -->
-  <section class="band on-band" id="why" aria-labelledby="why-title">
+  <section class="band on-band has-olive" id="why" aria-labelledby="why-title">
+    <Olive place="bl" line dark angle={-25} seed={8} size={360} />
     <div class="marquee-wrap" aria-hidden="true">
       <p class="script marquee-script" data-script>Feel at home with</p>
       <div class="marquee" data-marquee>
@@ -137,8 +141,9 @@ const pillarPhotos = [
   </section>
 
   <!-- LONG STAYS -->
-  <section class="section long" id="long-stays" aria-labelledby="long-title">
+  <section class="section long has-olive" id="long-stays" aria-labelledby="long-title">
     <LeafShadow flip />
+    <Olive place="tr" angle={160} seed={4} />
     <div class="container long-inner">
       <svg class="stamp" viewBox="0 0 160 160" aria-hidden="true" focusable="false" data-stamp>
         <defs><path id="stamp-circle" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" /></defs>
