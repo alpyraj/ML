@@ -82,7 +82,7 @@ export const properties: Property[] = [
     name: 'Cassia',
     seoTitle: 'Cassia: 1 BHK Serviced Apartment, BTM Layout | Marvelous Living',
     seoDescription:
-      'Whole 1 BHK serviced apartment in BTM Layout 1st Stage, Bengaluru. Full kitchen, workspace, fast WiFi and free parking. 800 m to Silk Board Metro.',
+      '1 BHK serviced apartment in BTM Layout 1st Stage, Bengaluru. Full kitchen, workspace, fast WiFi and free parking. 800 m to Silk Board Metro.',
     number: '01',
     area: 'BTM Layout 1st Stage',
     city: 'Bengaluru',
@@ -116,7 +116,7 @@ export const properties: Property[] = [
     name: 'Aurelia',
     seoTitle: 'Aurelia: 1 BHK Serviced Apartment near BTM Metro | Marvelous Living',
     seoDescription:
-      'Whole 1 BHK serviced apartment in BTM Layout 2nd Stage, about 400 m from BTM Metro and 5 min from Jayadeva Hospital. Full kitchen, workspace, fast WiFi.',
+      '1 BHK serviced apartment in BTM Layout 2nd Stage, about 400 m from BTM Metro and 5 min from Jayadeva Hospital. Full kitchen, workspace, fast WiFi.',
     number: '02',
     area: 'BTM Layout 2nd Stage',
     city: 'Bengaluru',

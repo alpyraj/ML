@@ -24,8 +24,8 @@ export const site = {
   ],
   pillars: [
     {
-      title: 'The whole home',
-      text: 'No shared walls, no shared rooms. Every booking is an entire apartment, set up to live in rather than just sleep in.',
+      title: 'All yours',
+      text: 'No shared rooms. Every booking is a private apartment, set up to live in rather than just sleep in.',
     },
     {
       title: 'Ready for work',
