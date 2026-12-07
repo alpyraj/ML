@@ -129,6 +129,8 @@ function hero() {
     .to(state, { p: 1, ease: 'power2.out', duration: 0.7, onUpdate: draw }, 0)
     .fromTo('[data-hero-img]', { scale: 1.12 }, { scale: 1, ease: 'power2.out', duration: 0.7, immediateRender: false }, 0)
     .to('[data-hero-copy]', { scale: small() ? 1.08 : 1.25, ease: 'power2.out', duration: 0.7 }, 0)
+    .to('.bd-left', { xPercent: -12, yPercent: -4, ease: 'none', duration: 0.7 }, 0)
+    .to('.bd-right', { xPercent: 12, yPercent: 4, ease: 'none', duration: 0.7 }, 0)
     .fromTo('.badge', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.15, immediateRender: false }, 0)
     .to({}, { duration: 0.3 });
 }
