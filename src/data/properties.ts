@@ -95,7 +95,7 @@ export const properties: Property[] = [
     summary:
       'A comfortable one-bedroom home for small families, business travellers and everyone in between.',
     description: [
-      "Marvelous Living sits in BTM Layout, one of Bengaluru's best-connected neighbourhoods: close to metro and bus links, everyday cafés, and the malls and restaurants of Koramangala.",
+      "Cassia sits in BTM Layout 1st Stage, one of Bengaluru's best-connected neighbourhoods: close to metro and bus links, everyday cafés, and the malls and restaurants of Koramangala.",
       'The apartment has a comfortable living room, a well-equipped kitchen, a dedicated dining area, and a cosy bedroom with a clean, functional bathroom. The whole space is yours for the length of your stay.',
     ],
     hero: photos.living,
