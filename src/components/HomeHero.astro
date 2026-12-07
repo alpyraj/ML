@@ -6,8 +6,8 @@ const badge = 'Scroll to discover · Scroll to discover · ';
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero-stage" data-hero-stage>
     <div class="hero-backdrop" aria-hidden="true" data-backdrop>
-      <img class="bd-left" src="/hero-bg/garden-left.svg" alt="" width="600" height="900" decoding="async" data-bd-img />
-      <img class="bd-right" src="/hero-bg/garden-right.svg" alt="" width="600" height="900" decoding="async" data-bd-img />
+      <img class="bd-left" src="/hero-bg/sprig-left.svg" alt="" width="600" height="900" decoding="async" />
+      <img class="bd-right" src="/hero-bg/sprig-right.svg" alt="" width="600" height="900" decoding="async" />
     </div>
     <div class="hero-media" data-hero-media>
       <img
@@ -47,23 +47,13 @@ const badge = 'Scroll to discover · Scroll to discover · ';
   </div>
 </section>
 
-<script>
-  const bg = new URLSearchParams(location.search).get('bg');
-  if (bg && /^(line|shade|sprig)$/.test(bg)) {
-    document.querySelectorAll<HTMLImageElement>('[data-bd-img]').forEach((img) => {
-      img.src = img.src.replace('garden-', `${bg}-`);
-    });
-  }
-</script>
-
 <style>
   /* A round window onto Cassia's living room. On scroll the circle grows
      until the room fills the screen (see hero() in motion.ts). */
   .hero { position: relative; }
   .hero-stage { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
-  /* Light botanical illustration around the round window. The circle grows
-     over it on scroll. Variants live in public/hero-bg; ?bg=line|shade|sprig
-     previews the others. */
+  /* Delicate gold sprigs around the round window. The circle grows over
+     them on scroll. */
   .hero-backdrop { position: absolute; inset: 0; pointer-events: none; }
   .hero-backdrop img { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
   .bd-left { left: 0; transform: translateX(-6%); }
