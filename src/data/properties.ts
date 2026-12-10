@@ -153,6 +153,8 @@ export const properties: Property[] = [
       { value: 'Nearby', label: 'Cafés and restaurants' },
     ],
     airbnbUrl: 'https://www.airbnb.co.in/h/marvelousliving',
+    // Address search until we have the exact pin link from Google Maps.
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=7th+Cross%2C+8th+Main%2C+8th+Main%2C+BTM+2nd+Stage%2C+Bengaluru',
     address: '7th Cross, 8th Main, BTM 2nd Stage, Bengaluru',
   },
 ];
