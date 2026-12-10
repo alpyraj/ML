@@ -151,7 +151,7 @@ export const properties: Property[] = [
       { value: '~10 min', label: 'IIM Bangalore' },
       { value: 'Nearby', label: 'Cafés and restaurants' },
     ],
-    airbnbUrl: 'https://www.airbnb.co.in/h/marvelousliving',
+    airbnbUrl: 'https://www.airbnb.co.in/rooms/1831260016147654027',
     mapsUrl: 'https://maps.app.goo.gl/cCfmpmdAnzZjuipf9',
     address: '7th Cross, 8th Main, BTM 2nd Stage, Bengaluru',
   },
