@@ -5,6 +5,7 @@ import { properties, type Property } from '../../data/properties';
 import { site, waLink } from '../../data/site';
 import { breadcrumbs, lodging } from '../../data/schema';
 import Olive from '../../components/Olive.astro';
+import { stayRating } from '../../data/ratings';
 
 export function getStaticPaths() {
   return properties.map((stay) => ({ params: { slug: stay.slug }, props: { stay } }));
@@ -150,7 +151,7 @@ const facts = [
       <aside class="book" aria-label="Book this stay">
         <div class="book-card has-olive">
           <Olive place="tr" line dark angle={150} seed={2} size={170} />
-          <p class="book-rating"><strong class="caps">4.9 / 5</strong> <span class="script">loved by guests</span></p>
+          <p class="book-rating"><strong class="caps">{stayRating(stay.slug)}</strong> <span class="script">loved by guests</span></p>
           <p class="book-note">Rates vary by date. Check live pricing on Airbnb, or send us your dates on WhatsApp.</p>
           <a class="btn btn--solid" href={stay.airbnbUrl} target="_blank" rel="noopener">
             Book on Airbnb<span class="visually-hidden"> (opens in a new tab)</span>

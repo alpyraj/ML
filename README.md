@@ -68,3 +68,12 @@ a GA4 `generate_lead` event, a Google Ads conversion and a Meta `Contact` event,
 `utm_*` / `gclid` values the visitor landed with. Use the stay pages as ad landing pages, for example
 `/stays/aurelia/?utm_source=google&utm_medium=cpc&utm_campaign=btm-metro`. If you add tracking, add a
 short privacy and cookie notice too.
+
+## Airbnb ratings
+
+The guest rating on the home page and each stay's booking card comes from
+`src/data/ratings.json`. `npm run ratings` refreshes it from the public Airbnb
+pages; `.github/workflows/airbnb-ratings.yml` does the same every morning at
+8:00 AM India time and, if FTP secrets are set, rebuilds and uploads the site to
+Hostinger. A home too new to have its own Airbnb rating shows the host's overall
+rating. If Airbnb can't be read, the last values are kept.

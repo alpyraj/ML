@@ -1,3 +1,4 @@
+import { hostRating } from './ratings';
 const WA_NUMBER = '919048690340';
 
 /** A WhatsApp link with a ready-written first message. */
@@ -18,7 +19,7 @@ export const site = {
   whatsappEnquiry:
     "https://wa.me/919048690340?text=Hi%20Marvelous%20Living%2C%20I%27d%20like%20to%20check%20availability.",
   stats: [
-    { value: '4.9 / 5', label: 'From our Airbnb guests' },
+    { value: hostRating, label: 'From our Airbnb guests' },
     { value: '100%', label: 'Host response rate' },
     { value: '<1 hour', label: 'Typical reply time' },
   ],
