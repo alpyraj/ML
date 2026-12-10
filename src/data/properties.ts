@@ -95,7 +95,7 @@ export const properties: Property[] = [
     guests: 2,
     bedrooms: 1,
     bathrooms: 1,
-    beds: '1 double + sofa',
+    beds: 'Double Bed',
     parking: true,
     summary:
       'A comfortable one-bedroom home for small families, business travellers and everyone in between.',
@@ -129,7 +129,7 @@ export const properties: Property[] = [
     guests: 2,
     bedrooms: 1,
     bathrooms: 1,
-    beds: 'Queen + sofa',
+    beds: 'Queen Bed',
     parking: false,
     summary:
       'A one-bedroom home a short walk from BTM Metro.',
