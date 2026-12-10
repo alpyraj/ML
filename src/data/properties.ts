@@ -43,13 +43,17 @@ const img = (src: string, alt: string, width: number, height: number): Photo => 
 
 const photos = {
   living: img('livingroom.webp', 'Living room with a pink sofa and a textured feature wall', 639, 654),
-  bedroom: img('bedroom.webp', 'A corner of the apartment', 720, 499),
-  tv: img('tvunit.webp', 'TV unit in the living room', 720, 507),
-  detail: img('interiordetail.webp', 'Interior detail', 731, 499),
-  bedroom2: img('bedroom2.webp', 'Bedroom with a double bed', 720, 507),
+  bedroom: img('bedroom.webp', 'Double bed with beige linen between a wooden wardrobe and sheer curtains', 1400, 970),
+  tv: img('tvunit.webp', 'Wall-mounted smart TV above a walnut floating console with two potted plants', 1400, 985),
+  detail: img('interiordetail.webp', 'A gold and blue floral wall clock', 1400, 788),
+  bedroom2: img('bedroom2.webp', 'Bedroom with a double bed and a mosaic mirror on the wardrobe', 1400, 788),
   dining: img('dining.webp', 'Dining area', 720, 812),
-  kitchen: img('kitchen.webp', 'Kitchen with cookware', 720, 1280),
-  kitchen2: img('kitchen2.webp', 'Kitchen detail', 523, 405),
+  kitchen: img('kitchen.webp', 'Kitchen with white cabinets and a bright window', 619, 1100),
+  sofa: img('cassia-sofa.webp', 'Blush three-seater sofa with gold and marble nesting tables on a patterned rug', 1400, 942),
+  openPlan: img('cassia-open-plan.webp', 'Open-plan living and dining area with a TV console, a desk and a four-seater dining table', 1400, 788),
+  art: img('cassia-wall-art.webp', 'Two framed still-life prints of vases', 1400, 788),
+  wall: img('cassia-feature-wall.webp', 'A palm plant against the textured feature wall', 619, 1100),
+  kitchen2: img('kitchen2.webp', 'Sugar, coffee and tea jars on a kitchen shelf', 1400, 788),
 };
 
 const aurelia = {
@@ -62,6 +66,8 @@ const aurelia = {
   water: img('aurelia-water-purifier.webp', 'Water purifier above the kitchen sink', 619, 1100),
   fridge: img('aurelia-fridge.webp', 'Single-door refrigerator in the utility area', 619, 1100),
   basin: img('aurelia-washbasin.webp', 'Wash basin and mirror in the bathroom', 619, 1100),
+  lounge: img('aurelia-lounge.webp', 'Aurelia living room: a brown sofa set, a wooden coffee table, a floor lamp and a patterned rug', 1400, 788),
+  lamp: img('aurelia-lamp.webp', 'A linen-shaded table lamp glowing in the corner', 620, 1100),
   bathroom: img('aurelia-bathroom.webp', 'Bathroom with a western toilet and grey stone tiles', 619, 1100),
 };
 
@@ -99,7 +105,7 @@ export const properties: Property[] = [
       'The apartment has a comfortable living room, a well-equipped kitchen, a dedicated dining area, and a cosy bedroom with a clean, functional bathroom. The whole space is yours for the length of your stay.',
     ],
     hero: photos.living,
-    gallery: [photos.living, photos.bedroom2, photos.dining, photos.kitchen, photos.tv, photos.detail, photos.kitchen2, photos.bedroom],
+    gallery: [photos.sofa, photos.openPlan, photos.living, photos.bedroom, photos.bedroom2, photos.dining, photos.tv, photos.kitchen, photos.kitchen2, photos.wall, photos.art, photos.detail],
     amenities: coreAmenities,
     distances: [
       { value: '450 m', label: 'Kuvempunagara Bus Terminal' },
@@ -133,7 +139,7 @@ export const properties: Property[] = [
       'The apartment sleeps two, with a queen bed in the bedroom, a sofa in the living room, a full kitchen and one bathroom. The whole space is yours for the length of your stay. Parking is on the street only; there is no parking inside the property.',
     ],
     hero: aurelia.living,
-    gallery: [aurelia.living, aurelia.tv, aurelia.bedroom, aurelia.wardrobe, aurelia.kitchen, aurelia.oven, aurelia.water, aurelia.fridge, aurelia.basin, aurelia.bathroom],
+    gallery: [aurelia.lounge, aurelia.living, aurelia.tv, aurelia.bedroom, aurelia.wardrobe, aurelia.kitchen, aurelia.oven, aurelia.water, aurelia.fridge, aurelia.basin, aurelia.bathroom, aurelia.lamp],
     amenities: coreAmenities.map((a) =>
       a.title === 'Free car parking'
         ? { title: 'On-street parking', text: 'Parking is on the street outside. There is no parking inside the property.' }
