@@ -29,7 +29,7 @@ export const site = {
     },
     {
       title: 'Ready for work',
-      text: 'Fast WiFi, a proper desk and chair, and a quiet bedroom. Good for video calls by day and rest by night.',
+      text: 'Fast WiFi, a workspace and a quiet bedroom. Good for video calls by day and rest by night.',
     },
     {
       title: 'A real host',
