@@ -18,7 +18,7 @@ export const reviews = [
     text: 'The location is excellent, with easy access to both the metro and bus stops. The place was cozy, clean, and comfortable… Check-in was smooth and hassle-free.',
   },
   {
-    name: 'R',
+    name: 'Vaishnav',
     date: 'September 2026',
     stay: 'Cassia',
     text: 'The apartment was way better than expected—spotless, cozy, and exactly like the pictures. The host, Rajesh, was friendly, attentive, and easy to communicate with.',
