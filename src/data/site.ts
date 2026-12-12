@@ -32,7 +32,7 @@ export const site = {
     },
     {
       title: 'Functional kitchen',
-      text: 'Cook your own meals with a stove, cookware, clean drinking water and everyday essentials. No more takeaway every night.',
+      text: 'Cook your own meals with a stove, cookware, clean drinking water and everyday essentials.',
     },
   ],
   faq: [
