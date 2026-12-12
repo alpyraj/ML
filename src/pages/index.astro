@@ -7,6 +7,7 @@ import { properties } from '../data/properties';
 import { site } from '../data/site';
 import { website, stayList, faqPage } from '../data/schema';
 import Olive from '../components/Olive.astro';
+import { reviews, reviewsUrl } from '../data/reviews';
 
 const [cassia, aurelia] = properties;
 const marquee = ['Serviced apartments', 'Fast WiFi', 'Full kitchens', 'A real host', 'Long stays', 'Bengaluru'];
@@ -129,14 +130,42 @@ const pillarPhotos = [
         <p class="script" data-script aria-hidden="true">Guests say</p>
         <h2 id="proof-title" data-split>Looked after, start to finish</h2>
       </div>
-      <dl class="stats">
-        {site.stats.map((s) => (
-          <div class="stat" data-reveal>
-            <dt>{s.label}</dt>
-            <dd class="caps" data-count>{s.value}</dd>
+      <div class="proof-grid">
+        <div class="stats-col">
+        <dl class="stats">
+          {site.stats.map((s) => (
+            <div class="stat" data-reveal>
+              <dt>{s.label}</dt>
+              <dd class="caps" data-count>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+          <a class="text-link reviews-link" href={reviewsUrl} target="_blank" rel="noopener" data-reveal>
+            Read all reviews on Airbnb<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+
+        <section class="reviews" aria-roledescription="carousel" aria-label="Guest reviews" data-reviews data-reveal>
+          <div class="reviews-track" tabindex="0" aria-label="Reviews, use the arrow keys to move" data-reviews-track>
+            {reviews.map((r, i) => (
+              <div class="review" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${reviews.length}`}>
+                <figure>
+                  <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+                  <blockquote><p>{r.text}</p></blockquote>
+                  <figcaption><span class="review-name">{r.name}</span> <span class="review-meta">· {r.stay} · {r.date}</span></figcaption>
+                </figure>
+              </div>
+            ))}
           </div>
-        ))}
-      </dl>
+          <div class="reviews-nav">
+            <button type="button" class="reviews-btn" aria-label="Previous review" data-reviews-prev>←</button>
+            <div class="reviews-dots" aria-hidden="true">
+              {reviews.map((_, i) => <span class:list={['dot', { 'is-on': i === 0 }]} data-dot={i}></span>)}
+            </div>
+            <button type="button" class="reviews-btn" aria-label="Next review" data-reviews-next>→</button>
+          </div>
+        </section>
+      </div>
     </div>
   </section>
 
@@ -168,6 +197,39 @@ const pillarPhotos = [
 
   <Faq items={site.faq} />
 </Base>
+
+<script>
+  // Review carousel: arrows step one review, dots and arrow states follow the scroll.
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-reviews-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-reviews-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-reviews-next]');
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    if (!track || !prev || !next) return;
+    const count = track.children.length;
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    const sync = () => {
+      const i = index();
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      prev.disabled = i <= 0;
+      next.disabled = i >= count - 1;
+      [...track.children].forEach((li, k) => li.toggleAttribute('inert', k !== i));
+    };
+    prev.addEventListener('click', () => go(index() - 1));
+    next.addEventListener('click', () => go(index() + 1));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('resize', () => go(index()));
+    sync();
+  });
+</script>
 
 <style>
   /* ---------- Intro ---------- */
@@ -243,11 +305,34 @@ const pillarPhotos = [
   @media (max-width: 760px) { .pillar { grid-template-columns: 1fr; } .pillar--flip .stack-prints { order: 0; } .stack-prints { width: min(78%, 320px); } }
 
   .proof { margin-top: clamp(6rem, 14vw, 11rem); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: clamp(3rem, 6vw, 5rem); text-align: center; }
+  .proof-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; margin-top: clamp(3rem, 6vw, 5rem); }
+  .stats-col { display: grid; gap: 1.5rem; justify-items: center; text-align: center; }
+  .stats { display: grid; gap: 1.5rem; }
+  .reviews-link { color: var(--ink-on-dark); }
+
+  /* Review carousel: a scroll-snap track, moved by the arrows or a swipe. */
+  .reviews { min-width: 0; }
+  .reviews-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .reviews-track::-webkit-scrollbar { display: none; }
+  .review { scroll-snap-align: start; padding: 0 0.25rem; }
+  .review figure { display: grid; gap: 1.25rem; padding: clamp(1.75rem, 4vw, 2.75rem); border: 1px solid var(--line-on-dark); background: color-mix(in srgb, var(--ink-on-dark) 5%, transparent); }
+  .review-stars { color: var(--brass); letter-spacing: 0.2em; font-size: 1rem; }
+  .review blockquote p { font-size: var(--step-1); line-height: 1.45; color: var(--ink-on-dark); max-width: none; }
+  .review blockquote p::before { content: '“'; } .review blockquote p::after { content: '”'; }
+  .review figcaption { color: var(--ink-on-dark); font-size: var(--step--1); }
+  .reviews-track:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+  .review-name { font-family: var(--font-caps); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-on-dark); }
+  .reviews-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+  .reviews-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-on-dark); background: none; color: var(--ink-on-dark); font-size: 1.2rem; cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .reviews-btn:hover, .reviews-btn:focus-visible { background: var(--ink-on-dark); color: var(--band); }
+  .reviews-btn:disabled { opacity: 0.35; cursor: default; background: none; color: var(--ink-on-dark); }
+  .reviews-dots { display: flex; gap: 0.5rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-on-dark); transition: background 0.3s, transform 0.3s; }
+  .dot.is-on { background: var(--brass); transform: scale(1.25); }
+  @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
   .stat { display: flex; flex-direction: column-reverse; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line-on-dark); }
   .stat dt { color: var(--ink-on-dark-soft); }
   .stat dd { font-size: var(--step-4); line-height: 1; color: var(--ink-on-dark); }
-  @media (max-width: 760px) { .stats { grid-template-columns: 1fr; } }
 
   /* ---------- Long stays ---------- */
   .long { position: relative; overflow: clip; }

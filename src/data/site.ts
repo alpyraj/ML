@@ -20,8 +20,6 @@ export const site = {
     "https://wa.me/919048690340?text=Hi%20Marvelous%20Living%2C%20I%27d%20like%20to%20check%20availability.",
   stats: [
     { value: hostRating, label: 'From our Airbnb guests' },
-    { value: '100%', label: 'Host response rate' },
-    { value: '<1 hour', label: 'Typical reply time' },
   ],
   pillars: [
     {
