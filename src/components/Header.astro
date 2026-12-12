@@ -124,8 +124,8 @@ const links = [
   .site-header.menu-open .pill { background: var(--ink-on-dark); color: var(--ink); }
 
   .logo { display: inline-grid; align-items: center; min-height: 44px; transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
-  .logo img { grid-area: 1 / 1; height: 54px; width: auto; transition: opacity 0.4s var(--ease-out), height 0.4s var(--ease-out); }
-  .site-header.has-bg .logo img { height: 44px; }
+  .logo img { grid-area: 1 / 1; height: 64px; width: auto; transition: opacity 0.4s var(--ease-out), height 0.4s var(--ease-out); }
+  .site-header.has-bg .logo img { height: 52px; }
   .logo-light { opacity: 0; }
   /* Over the home photo the logo turns light; the header background stays off until the hero has passed. */
   .site-header.on-photo:not(.has-bg) .logo-dark { opacity: 0; }
@@ -186,12 +186,12 @@ const links = [
 
   @media (max-width: 860px) {
     .menu { grid-template-columns: 1fr; align-items: start; }
-    .logo img { height: 40px; }
-    .site-header.has-bg .logo img { height: 34px; }
+    .logo img { height: 48px; }
+    .site-header.has-bg .logo img { height: 40px; }
     .pill { padding: 0 0.9rem; font-size: 0.95rem; }
   }
   @media (max-width: 400px) {
-    .logo img { height: 32px; }
+    .logo img { height: 38px; }
     .pill .wave { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
