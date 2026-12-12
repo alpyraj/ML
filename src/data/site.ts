@@ -31,8 +31,8 @@ export const site = {
       text: 'Fast WiFi, a workspace and a quiet bedroom. Good for video calls by day and rest by night.',
     },
     {
-      title: 'A real host',
-      text: 'A person on WhatsApp, not a chatbot. We usually reply within the hour, before, during and after your stay.',
+      title: 'Functional kitchen',
+      text: 'Cook your own meals with a stove, cookware, clean drinking water and everyday essentials. No more takeaway every night.',
     },
   ],
   faq: [
