@@ -1,0 +1,8 @@
+# Hostinger (Apache / LiteSpeed) settings for the static site.
+
+# Show our own page for any address that doesn't exist.
+ErrorDocument 404 /404.html
+
+# Serve /stays/cassia as /stays/cassia/ (folder pages end in a slash).
+DirectorySlash On
+DirectoryIndex index.html
