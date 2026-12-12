@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import StayCard from '../../components/StayCard.astro';
+import LeafShadow from '../../components/LeafShadow.astro';
+import Olive from '../../components/Olive.astro';
+import Faq from '../../components/Faq.astro';
+import { areas, type Area } from '../../data/areas';
+import { properties } from '../../data/properties';
+import { site } from '../../data/site';
+import { breadcrumbs, stayList, faqPage, lodging } from '../../data/schema';
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+interface Props { area: Area }
+const { area } = Astro.props;
+const homes = properties.filter((p) => area.homes.includes(p.slug));
+const path = `/serviced-apartments/${area.slug}/`;
+---
+
+<Base
+  title={area.seoTitle}
+  description={area.seoDescription}
+  schema={[
+    stayList(homes),
+    ...homes.map(lodging),
+    faqPage(area.faq),
+    breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Stays', path: '/stays/' }, { name: area.name, path }]),
+  ]}
+>
+  <section class="section head has-olive">
+    <LeafShadow />
+    <Olive place="tl" angle={22} seed={11} />
+    <div class="container inner">
+      <div class="titled titled--center">
+        <p class="script" data-script aria-hidden="true">{area.name}</p>
+        <h1 class="title" data-split>{area.h1}</h1>
+      </div>
+      {area.intro.map((p) => <p class="lead" data-reveal>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="section list" aria-labelledby="homes-title">
+    <div class="container">
+      <h2 id="homes-title" class="visually-hidden">Our homes in {area.name}</h2>
+      <div class="grid">
+        {homes.map((p) => <StayCard stay={p} headingLevel="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section near" aria-labelledby="near-title">
+    <div class="container">
+      <div class="titled">
+        <p class="script" data-script aria-hidden="true">Nearby</p>
+        <h2 id="near-title" data-split>What's close by</h2>
+      </div>
+      <dl class="distances">
+        {area.nearby.map((d) => (
+          <div data-reveal>
+            <dd class="caps">{d.value}</dd>
+            <dt>{d.label} <span class="from">from {d.home}</span></dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section good" aria-labelledby="good-title">
+    <div class="container">
+      <div class="titled">
+        <p class="script" data-script aria-hidden="true">Made for</p>
+        <h2 id="good-title" data-split>Who stays here</h2>
+      </div>
+      <ul class="cards" role="list">
+        {area.goodFor.map((g) => (
+          <li data-reveal><h3>{g.title}</h3><p>{g.text}</p></li>
+        ))}
+      </ul>
+      <p class="cta" data-reveal>
+        <a class="btn btn--solid" href={site.whatsappEnquiry} target="_blank" rel="noopener">Check dates on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="btn" href="/long-stays/">About monthly stays</a>
+      </p>
+    </div>
+  </section>
+
+  <Faq items={area.faq} id="area-faq" title={`${area.name} questions`} />
+</Base>
+
+<style>
+  .head { position: relative; overflow: clip; padding-top: clamp(8rem, 16vw, 12rem); padding-bottom: 2rem; }
+  .inner { position: relative; display: grid; justify-items: center; text-align: center; gap: 1.5rem; }
+  .title { font-size: var(--step-4); max-width: 16ch; margin-inline: auto; }
+  .lead { margin-inline: auto; max-width: 62ch; }
+  .list { padding-top: 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 1040px; margin-inline: auto; }
+  .grid > :global(:nth-child(even)) { margin-top: clamp(0rem, 12vw, 10rem); }
+  .distances { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
+  .distances div { display: flex; flex-direction: column; }
+  .distances dd { font-size: var(--step-3); line-height: 1; color: var(--band); font-weight: 300; }
+  .distances dt { color: var(--ink-soft); margin-top: 0.4rem; }
+  .from { display: block; font-size: 0.85em; color: var(--sage); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
+  .cards h3 { font-family: var(--font-caps); font-weight: 400; text-transform: uppercase; font-size: var(--step-1); margin-bottom: 0.5rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; }
+  @media (max-width: 760px) {
+    .grid, .cards { grid-template-columns: 1fr; }
+    .grid > :global(:nth-child(even)) { margin-top: 0; }
+    .distances { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
