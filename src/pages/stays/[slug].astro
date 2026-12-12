@@ -6,6 +6,7 @@ import { site, waLink } from '../../data/site';
 import { breadcrumbs, lodging } from '../../data/schema';
 import Olive from '../../components/Olive.astro';
 import { stayRating } from '../../data/ratings';
+import { areas } from '../../data/areas';
 
 export function getStaticPaths() {
   return properties.map((stay) => ({ params: { slug: stay.slug }, props: { stay } }));
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 interface Props { stay: Property }
 const { stay } = Astro.props;
 const heroSide = stay.gallery.filter((g) => g.src !== stay.hero.src).slice(0, 2);
+const area = areas.find((a) => a.homes.includes(stay.slug));
 const others = properties.filter((p) => p.slug !== stay.slug);
 const facts = [
   { label: 'Sleeps', value: `${stay.guests} guests` },
@@ -144,6 +146,7 @@ const facts = [
                 Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">↗</span>
               </a>
             )}
+            {area && <p class="area-link"><a href={`/serviced-apartments/${area.slug}/`}>More about staying in {area.name}</a></p>}
           </section>
         )}
       </div>
@@ -247,6 +250,8 @@ const facts = [
   .amenities p { color: var(--ink-soft); }
 
   .address { color: var(--ink-soft); }
+  .area-link { margin-top: 1.25rem; }
+  .area-link a { color: var(--sage); }
   .distances { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; margin-block: 2rem; }
   .distances div { display: flex; flex-direction: column; }
   .distances dd { font-size: var(--step-3); line-height: 1; color: var(--band); font-weight: 300; }

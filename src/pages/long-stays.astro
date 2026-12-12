@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import StayCard from '../components/StayCard.astro';
+import LeafShadow from '../components/LeafShadow.astro';
+import Olive from '../components/Olive.astro';
+import Faq from '../components/Faq.astro';
+import { properties } from '../data/properties';
+import { site } from '../data/site';
+import { breadcrumbs, faqPage, stayList } from '../data/schema';
+
+const faq = [
+  { q: 'What is the minimum stay for a monthly rate?', a: 'Message us on WhatsApp with your dates. We share availability and the best rate for stays of a few weeks or more.' },
+  { q: 'Is there a brokerage fee or a lock-in?', a: 'No brokerage. You book a fully furnished apartment for the dates you need, with no long lease to sign.' },
+  { q: 'What is included?', a: 'A furnished 1 BHK with a full kitchen and cookware, a workspace, fast WiFi, a smart TV, and WhatsApp support from us throughout your stay.' },
+  { q: 'Can a company book for an employee?', a: 'Yes. Message us with the guest name and dates and we will share the booking options.' },
+];
+const reasons = [
+  { title: 'Furnished and ready', text: 'Move in with a suitcase. Beds, kitchen, cookware and WiFi are already set up.' },
+  { title: 'Cook your own meals', text: 'A full kitchen with a stove, cookware and clean drinking water, so you are not eating out every night.' },
+  { title: 'A place to work', text: 'A workspace and fast WiFi for video calls, without a co-working pass.' },
+  { title: 'No brokerage', text: 'No broker, no long lease and no setting up utilities. Just your dates.' },
+];
+---
+
+<Base
+  title="Monthly Serviced Apartments in Bengaluru | Long Stays, No Brokerage | Marvelous Living"
+  description="Furnished 1 BHK serviced apartments in Bengaluru for monthly and long stays: full kitchen, workspace, fast WiFi and no brokerage. Ideal for relocation and project work."
+  schema={[stayList(properties), faqPage(faq), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Long stays', path: '/long-stays/' }])]}
+>
+  <section class="section head has-olive">
+    <LeafShadow />
+    <Olive place="tr" angle={160} seed={4} />
+    <div class="container inner">
+      <div class="titled titled--center">
+        <p class="script" data-script aria-hidden="true">Staying longer?</p>
+        <h1 class="title" data-split>Monthly serviced apartments in Bengaluru</h1>
+      </div>
+      <p class="lead" data-reveal>Relocating, on a project, or between homes? Our furnished 1 BHK apartments are set up for stays of a few weeks to a few months, at a better rate than a hotel and without the brokerage and lease of a rental.</p>
+      <a class="btn btn--solid" href={site.whatsappEnquiry} target="_blank" rel="noopener" data-reveal>Ask about a monthly rate<span class="visually-hidden"> on WhatsApp (opens in a new tab)</span></a>
+    </div>
+  </section>
+
+  <section class="section why" aria-labelledby="why-title">
+    <div class="container">
+      <h2 id="why-title" class="visually-hidden">Why a serviced apartment for a long stay</h2>
+      <ul class="cards" role="list">
+        {reasons.map((r) => <li data-reveal><h3>{r.title}</h3><p>{r.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section list" aria-labelledby="homes-title">
+    <div class="container">
+      <div class="titled titled--center">
+        <p class="script" data-script aria-hidden="true">Choose your home</p>
+        <h2 id="homes-title" data-split>Homes for longer stays</h2>
+      </div>
+      <div class="grid">
+        {properties.map((p) => <StayCard stay={p} headingLevel="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} id="long-faq" title="Long stay questions" />
+</Base>
+
+<style>
+  .head { position: relative; overflow: clip; padding-top: clamp(8rem, 16vw, 12rem); padding-bottom: 2rem; }
+  .inner { position: relative; display: grid; justify-items: center; text-align: center; gap: 1.75rem; }
+  .title { font-size: var(--step-4); max-width: 16ch; margin-inline: auto; }
+  .lead { margin-inline: auto; max-width: 62ch; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .cards h3 { font-family: var(--font-caps); font-weight: 400; text-transform: uppercase; font-size: var(--step-1); margin-bottom: 0.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 1040px; margin: 3rem auto 0; }
+  .grid > :global(:nth-child(even)) { margin-top: clamp(0rem, 12vw, 10rem); }
+  @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .grid, .cards { grid-template-columns: 1fr; } .grid > :global(:nth-child(even)) { margin-top: 0; } }
+</style>

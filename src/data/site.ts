@@ -53,6 +53,10 @@ export const site = {
       a: 'It depends on the home. Cassia has free car parking in the basement. At Aurelia, parking is on the street only; there is no parking inside the property.',
     },
     {
+      q: 'Do you offer monthly stays?',
+      a: 'Yes. Our apartments are furnished for stays of a few weeks to a few months, with no brokerage or long lease. Message us on WhatsApp with your dates for a monthly rate.',
+    },
+    {
       q: 'Can I book directly instead of through Airbnb?',
       a: "Message us on WhatsApp with your dates and we'll confirm availability and share the best way to book.",
     },

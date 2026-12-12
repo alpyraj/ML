@@ -85,7 +85,7 @@ export const properties: Property[] = [
   {
     slug: 'cassia',
     name: 'Cassia',
-    seoTitle: 'Cassia: 1 BHK Serviced Apartment, BTM Layout | Marvelous Living',
+    seoTitle: 'Cassia: 1 BHK Serviced Apartment near Silk Board, BTM Layout | Marvelous Living',
     seoDescription:
       '1 BHK serviced apartment in BTM Layout 1st Stage, Bengaluru. Full kitchen, workspace, fast WiFi and free parking. 800 m to Silk Board Metro.',
     number: '01',
