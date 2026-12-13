@@ -1,0 +1,161 @@
+---
+import { site } from '../data/site';
+const badge = 'Scroll to discover · Scroll to discover · ';
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero-stage" data-hero-stage>
+    <div class="hero-backdrop" aria-hidden="true" data-backdrop>
+      <img class="bd-left" src="/hero-bg/olive-left.svg" alt="" width="600" height="900" decoding="async" data-bd-img />
+      <img class="bd-right" src="/hero-bg/olive-right.svg" alt="" width="600" height="900" decoding="async" data-bd-img />
+    </div>
+    <div class="hero-media" data-hero-media>
+      <img
+        src="/images/hero-living.webp"
+        srcset="/images/hero-living-1000.webp 1000w, /images/hero-living.webp 2000w"
+        sizes="100vw"
+        alt="Cassia's living room: a blush sofa against a patterned feature wall, gold nesting tables and a blue front door"
+        width="2000"
+        height="1125"
+        fetchpriority="high"
+        decoding="async"
+        data-hero-img
+      />
+      <div class="hero-shade" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-copy" data-hero-copy>
+      <h1 id="hero-title" class="hero-title">
+        <span class="visually-hidden">Marvelous Living: serviced apartments in Bengaluru</span>
+        <span aria-hidden="true" class="hero-caps">
+          <span class="line"><span data-hero-rise>A city home</span></span>
+          <span class="line"><span data-hero-rise>in Bengaluru</span></span>
+        </span>
+        <span aria-hidden="true" class="hero-script" data-hero-script>Marvelous Living</span>
+      </h1>
+      <p class="hero-lead" data-hero-fade>Serviced apartments for short and medium stays, set up for working, resting and staying a while.</p>
+    </div>
+
+    <a class="badge" href="#intro" data-hero-fade>
+      <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
+        <text><textPath href="#badge-circle">{badge}</textPath></text>
+      </svg>
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span class="visually-hidden">Scroll to discover</span>
+    </a>
+  </div>
+</section>
+
+<script>
+
+  // Preview other sprig styles with ?bg=sprig|fern|euca|bloom
+  const bg = new URLSearchParams(location.search).get('bg');
+  if (bg && /^(sprig|fern|euca|bloom)$/.test(bg)) {
+    document.querySelectorAll<HTMLImageElement>('[data-bd-img]').forEach((img) => {
+      img.src = img.src.replace('olive-', `${bg}-`);
+    });
+  }
+</script>
+
+<style>
+  /* A round window onto Cassia's living room. On scroll the circle grows
+     until the room fills the screen (see hero() in motion.ts). */
+  .hero { position: relative; }
+  .hero-stage { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
+  /* Delicate gold olive branches around the round window. The circle grows over
+     them on scroll. */
+  /* Soft colour behind the round window. It fades back to the page cream at
+     the bottom edge so the hero runs straight into the next section. */
+  .hero-stage {
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 55%, rgba(217, 178, 122, 0.38), transparent 70%),
+      radial-gradient(ellipse 40% 45% at 12% 10%, rgba(240, 214, 170, 0.55), transparent 70%),
+      linear-gradient(180deg, #f6e6cc 0%, var(--bg) 92%);
+  }
+  .hero-backdrop { position: absolute; inset: 0; pointer-events: none; }
+  .hero-backdrop img { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
+  .bd-left { left: 0; transform: translateX(-6%); }
+  .bd-right { right: 0; transform: translateX(6%); }
+  @media (max-width: 760px) {
+    .hero-backdrop img { height: 60%; }
+    .bd-left { top: auto; bottom: 0; transform: translateX(-40%); }
+    .bd-right { transform: translateX(40%); }
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(min(calc(50svh - 80px), 25vw, 320px) at 50% calc(50% + 40px));
+    background: var(--band);
+  }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
+  /* A warm tint over the whole photo, deeper behind the headline and at the
+     top and bottom edges, so the light text and logo always read. */
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 45% 40% at 50% 52%, rgba(42, 27, 18, 0.35), transparent 75%),
+      linear-gradient(180deg, rgba(42, 27, 18, 0.45) 0%, rgba(42, 27, 18, 0.2) 22%, rgba(42, 27, 18, 0.2) 60%, rgba(42, 27, 18, 0.6) 100%),
+      rgba(42, 27, 18, 0.12);
+  }
+
+  .hero-copy {
+    position: absolute;
+    inset: 80px 0 0 0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    color: var(--ink-on-dark);
+    padding-inline: var(--gutter);
+    pointer-events: none;
+  }
+  .hero-title { color: inherit; display: grid; justify-items: center; }
+  .hero-caps { display: grid; font-size: clamp(2.6rem, 4.2vw, 4.6rem); line-height: 0.95; font-weight: 400; letter-spacing: 0.01em; }
+  .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  .line > span { display: inline-block; }
+  .hero-script {
+    order: 2;
+    margin-top: -0.14em;
+    font-family: var(--font-script);
+    font-size: clamp(3.4rem, 6.2vw, 6.8rem);
+    line-height: 1;
+    text-transform: none;
+    color: var(--brass);
+    rotate: -4deg;
+    text-shadow: 0 2px 24px rgba(42, 27, 18, 0.35);
+  }
+  .hero-lead { margin-top: 1rem; max-width: 30ch; font-size: var(--step--1); color: color-mix(in srgb, var(--ink-on-dark) 88%, transparent); }
+
+  .badge {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    width: 108px;
+    height: 108px;
+    translate: -50% 0;
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px -12px rgba(42, 27, 18, 0.4);
+  }
+  .badge svg { width: 100%; height: 100%; overflow: visible; }
+  .badge text { font-family: var(--font-caps); font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; fill: currentColor; }
+  .badge-dot { position: absolute; inset: 50% auto auto 50%; width: 30px; height: 30px; translate: -50% -50%; border-radius: 50%; border: 1px solid currentColor; }
+  .badge-dot::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 4px; height: 4px; translate: -50% -50%; border-radius: 50%; background: currentColor; animation: bob 2.2s ease-in-out 3; }
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes bob { 50% { translate: -50% 40%; } }
+
+  @media (max-width: 760px) {
+    .hero-media { clip-path: circle(calc(50vw - var(--gutter)) at 50% calc(50% + 20px)); }
+    .hero-copy { inset-block-start: 40px; }
+    .hero-caps { font-size: clamp(2rem, 9.5vw, 2.8rem); }
+    .hero-script { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+    .hero-lead { display: none; }
+    .badge { width: 92px; height: 92px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .badge svg, .badge-dot::after { animation: none; }
+  }
+</style>

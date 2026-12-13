@@ -1,0 +1,55 @@
+---
+import type { Property } from '../data/properties';
+interface Props { stay: Property; headingLevel?: 'h2' | 'h3' }
+const { stay, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+
+<article class="card" data-reveal>
+  <a href={`/stays/${stay.slug}/`} class="link">
+    <div class="media">
+      <img
+        src={stay.hero.src}
+        alt=""
+        width={stay.hero.width}
+        height={stay.hero.height}
+        loading="lazy"
+        decoding="async"
+        style={`view-transition-name: photo-${stay.slug}`}
+      />
+      <span class="num" aria-hidden="true">{stay.number}</span>
+    </div>
+    <div class="body">
+      <H class="name">{stay.name}</H>
+      <p class="meta">{stay.area}, {stay.city}{stay.draft && ' · Photos coming soon'}</p>
+      <ul class="facts" role="list" aria-label="Key facts">
+        <li>{stay.type}</li>
+        <li>{stay.guests} guests</li>
+        {stay.parking && <li>Free parking</li>}
+      </ul>
+      <span class="go" aria-hidden="true">View home <span>→</span></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .link { display: block; text-decoration: none; color: inherit; text-align: center; }
+  .media { position: relative; overflow: hidden; border-radius: 50%; aspect-ratio: 1; background: var(--bg-alt); }
+  .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .link:hover img, .link:focus-visible img { transform: scale(1.05); }
+  .num {
+    position: absolute; left: 50%; bottom: 1rem; translate: -50% 0;
+    padding: 0.2rem 0.85rem; border-radius: 999px;
+    background: var(--band); color: var(--ink-on-dark);
+    font-family: var(--font-caps); letter-spacing: 0.1em; font-size: var(--step--1);
+  }
+  .body { display: grid; justify-items: center; padding: 1.5rem 0.25rem 0; }
+  .name { font-size: var(--step-4); font-weight: 300; line-height: 0.9; transition: letter-spacing 0.6s var(--ease-out); }
+  .link:hover .name { letter-spacing: 0.05em; }
+  .meta { color: var(--ink-soft); margin-top: 0.6rem; }
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 0.75rem; font-family: var(--font-caps); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--step--1); color: var(--sage); }
+  .facts li + li::before { content: '✦'; margin-inline: 0.7rem; font-size: 0.7em; vertical-align: 0.15em; }
+  .go { margin-top: 1.25rem; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 0.1rem; }
+  .go span { display: inline-block; transition: transform 0.4s var(--ease-out); }
+  .link:hover .go span { transform: translateX(4px); }
+</style>

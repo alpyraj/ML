@@ -1,0 +1,61 @@
+---
+import Olive from './Olive.astro';
+
+interface Props { items: { q: string; a: string }[]; id?: string; title?: string }
+const { items, id = 'faq', title = 'Questions, answered' } = Astro.props;
+---
+
+<section class="section faq has-olive" id={id} aria-labelledby={`${id}-title`}>
+  <Olive place="br" line angle={195} seed={5} size={300} />
+  <div class="container grid">
+    <div class="intro titled">
+      <p class="script" data-script aria-hidden="true">Good to know</p>
+      <h2 id={`${id}-title`} data-split>{title}</h2>
+    </div>
+    <div class="list">
+      {items.map((item) => (
+        <details>
+          <summary>
+            <span>{item.q}</span>
+            <span class="icon" aria-hidden="true"></span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { border-top: 1px solid var(--line); }
+  .grid { display: grid; gap: 3rem; grid-template-columns: 1fr 1.4fr; align-items: start; }
+  .intro { position: sticky; top: 7rem; }
+  .intro h2 { max-width: 9ch; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 1.5rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-caps);
+    font-weight: 300;
+    text-transform: uppercase;
+    font-size: var(--step-1);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    transition: color 0.3s, padding 0.5s var(--ease-out);
+  }
+  summary:hover { color: var(--sage); padding-left: 0.5rem; }
+  summary::-webkit-details-marker { display: none; }
+  .icon { position: relative; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--band); color: var(--ink-on-dark); transition: rotate 0.5s var(--ease-out); }
+  .icon::before, .icon::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; }
+  .icon::after { rotate: 90deg; }
+  details[open] .icon { rotate: 135deg; }
+  details p { padding-bottom: 1.75rem; color: var(--ink-soft); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .intro { position: static; } }
+</style>

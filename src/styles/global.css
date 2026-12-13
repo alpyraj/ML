@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Marvelous Living, alternate design ("Garden City"), in the brand colours
+   from marvelousliving.in and the logo: cream, olive, rust, gold, deep brown.
+   Tall condensed capitals for headings, a fine handwritten script laid over
+   them, and a geometric sans for reading.
+   ========================================================================== */
+:root {
+  --bg: #faf1e4;          /* brand cream: page ground */
+  --bg-alt: #f1e4d1;      /* a shade deeper, for panels */
+  --ink: #444d3b;         /* brand olive: text */
+  --sage: #a8482b;        /* brand rust: script accent on light grounds */
+  --band: #444d3b;        /* brand olive: the colour band, pills, buttons */
+  --brass: #d9b27a;       /* logo gold, lifted to read on dark grounds */
+  --deep: #2a1b12;        /* brand deep brown: footer */
+  --white: #fffdf9;
+
+  --ink-soft: color-mix(in srgb, var(--ink) 88%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --ink-on-dark: #faf1e4;
+  --ink-on-dark-soft: color-mix(in srgb, var(--ink-on-dark) 72%, var(--band));
+  --line-on-dark: color-mix(in srgb, var(--ink-on-dark) 20%, transparent);
+
+  --font-caps: 'Antonio Variable', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-script: 'Ms Madi', 'Brush Script MT', cursive;
+  --font-body: 'Jost Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --container: 1240px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section-pad: clamp(5rem, 12vw, 10rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-photo: 0 24px 48px -20px rgba(42, 27, 18, 0.45), 0 2px 6px rgba(42, 27, 18, 0.12);
+
+  --step--1: clamp(0.82rem, 0.8rem + 0.12vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.18vw, 1.1rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.55rem);
+  --step-2: clamp(1.8rem, 1.4rem + 1.8vw, 3rem);
+  --step-3: clamp(2.6rem, 1.8rem + 3.6vw, 5.2rem);
+  --step-4: clamp(3.4rem, 1.8rem + 7vw, 8.5rem);
+  --step-giant: clamp(5rem, 2rem + 13vw, 15rem);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- Page transitions ---------- */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.7s; animation-timing-function: var(--ease-out); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, .caps {
+  font-family: var(--font-caps);
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); font-weight: 400; letter-spacing: 0.02em; line-height: 1.1; }
+p { text-wrap: pretty; max-width: 60ch; }
+
+/* The signature move: a handwritten word sits on the capitals, just touching them.
+   <div class="titled"><p class="script">Feel at home</p><h2>...</h2></div> */
+.script {
+  display: block;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: calc(var(--script-size, var(--step-3)) * 1.25);
+  line-height: 0.8;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--sage);
+  max-width: none;
+}
+.titled { position: relative; }
+.titled .script { position: relative; z-index: 1; margin-bottom: -0.08em; margin-left: -0.05em; pointer-events: none; }
+.titled--center { text-align: center; }
+.titled--center .script { margin-left: 0; }
+.on-dark .script, .on-band .script { color: var(--brass); }
+
+.lead { font-size: var(--step-1); line-height: 1.5; font-weight: 300; color: var(--ink-soft); }
+.small-caps {
+  font-family: var(--font-caps);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: var(--step--1);
+}
+
+/* ---------- Layout ---------- */
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-pad); }
+.stack > * + * { margin-top: var(--stack, 1.25rem); }
+
+/* ---------- Buttons & links ---------- */
+.btn {
+  --btn-fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--btn-fg) 45%, transparent);
+  background: transparent;
+  color: var(--btn-fg);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+}
+/* Hover: a fill rises from the bottom like water. */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill, var(--ink));
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out);
+}
+.btn:hover, .btn:focus-visible { color: var(--btn-fill-fg, var(--white)); border-color: var(--btn-fill, var(--ink)); }
+.btn:hover::before, .btn:focus-visible::before { transform: none; }
+.btn--solid { background: var(--sage); color: var(--white); border-color: var(--sage); --btn-fill: var(--deep); }
+.on-dark .btn, .on-band .btn { --btn-fg: var(--ink-on-dark); --btn-fill: var(--ink-on-dark); --btn-fill-fg: var(--ink); }
+.btn .arrow { transition: transform 0.35s var(--ease-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) left calc(50% + 0.75em) / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out);
+}
+.text-link:hover { background-size: 0% 1px; background-position: right calc(50% + 0.75em); }
+
+/* ---------- Photos ---------- */
+/* A printed photo with a white border and a handwritten caption. */
+.print {
+  background: var(--white);
+  padding: clamp(0.6rem, 1.2vw, 0.9rem) clamp(0.6rem, 1.2vw, 0.9rem) 0;
+  box-shadow: var(--shadow-photo);
+  rotate: var(--tilt, -4deg);
+}
+.print img { width: 100%; aspect-ratio: var(--ratio, 1); object-fit: cover; }
+.print figcaption {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem);
+  line-height: 1;
+  color: var(--ink);
+  text-align: center;
+  padding: 0.6rem 0.5rem 0.9rem;
+}
+
+/* ---------- Focus & accessibility ---------- */
+:focus-visible { outline: 2px solid var(--band); outline-offset: 3px; border-radius: 6px; }
+.on-dark :focus-visible, .on-band :focus-visible { outline-color: var(--brass); }
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--deep);
+  color: var(--ink-on-dark);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Dark and band grounds */
+.on-dark { background: var(--deep); color: var(--ink-on-dark); }
+.on-band { background: var(--band); color: var(--ink-on-dark); }
+.on-dark :is(h1, h2, h3), .on-band :is(h1, h2, h3) { color: var(--ink-on-dark); }
+.on-dark .lead, .on-band .lead { color: var(--ink-on-dark-soft); }
+
+/* Motion is decorative only: with reduced motion everything is shown as-is. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sections that carry a gold olive branch (see Olive.astro): the branch sits
+   behind the content and never widens the page. */
+.has-olive { position: relative; overflow-x: clip; }
+.has-olive > :not(.olive):not(.leaves) { position: relative; z-index: 1; }

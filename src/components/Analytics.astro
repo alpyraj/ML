@@ -1,0 +1,66 @@
+---
+/**
+ * Analytics and ad tracking, for SEO reporting and paid search (SEM).
+ * Nothing loads unless its ID is set at build time, e.g. in a .env file:
+ *
+ *   PUBLIC_GA4_ID=G-XXXXXXX              Google Analytics 4
+ *   PUBLIC_GOOGLE_ADS_ID=AW-XXXXXXX      Google Ads
+ *   PUBLIC_GOOGLE_ADS_LEAD_LABEL=abc123  Google Ads conversion label for an enquiry
+ *   PUBLIC_GTM_ID=GTM-XXXXXX             Google Tag Manager (optional, instead of the two above)
+ *   PUBLIC_META_PIXEL_ID=1234567890      Meta (Facebook / Instagram) ads
+ *
+ * Enquiry clicks (WhatsApp, Airbnb, phone, email) are reported by src/scripts/track.ts.
+ */
+const ga4 = import.meta.env.PUBLIC_GA4_ID;
+const ads = import.meta.env.PUBLIC_GOOGLE_ADS_ID;
+const adsLabel = import.meta.env.PUBLIC_GOOGLE_ADS_LEAD_LABEL;
+const gtm = import.meta.env.PUBLIC_GTM_ID;
+const pixel = import.meta.env.PUBLIC_META_PIXEL_ID;
+const gtagId = ga4 || ads;
+const config = JSON.stringify({ ga4: ga4 || '', ads: ads || '', adsLabel: adsLabel || '', pixel: pixel || '' });
+---
+
+<script is:inline type="application/json" id="tracking-config" set:html={config} />
+
+{gtm && (
+  <script is:inline define:vars={{ gtm }}>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', gtm);
+  </script>
+)}
+
+{gtagId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gtagId}`}></script>
+    <script is:inline define:vars={{ ga4, ads }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      if (ga4) gtag('config', ga4);
+      if (ads) gtag('config', ads);
+    </script>
+  </>
+)}
+
+{pixel && (
+  <script is:inline define:vars={{ pixel }}>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixel);
+    fbq('track', 'PageView');
+  </script>
+)}
+
+<script>
+  import '../scripts/track.ts';
+</script>

@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import StayCard from '../../components/StayCard.astro';
+import LeafShadow from '../../components/LeafShadow.astro';
+import { properties } from '../../data/properties';
+import { breadcrumbs, stayList } from '../../data/schema';
+import Olive from '../../components/Olive.astro';
+---
+
+<Base
+  title="1 BHK Service Apartments in Bengaluru: Compare Our Homes | Marvelous Living"
+  description="Compare our serviced apartments in Bengaluru, with photos, amenities and nearby places for each. Book on Airbnb or WhatsApp us."
+  schema={[stayList(properties), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Stays', path: '/stays/' }])]}
+>
+  <section class="section head has-olive">
+    <LeafShadow />
+    <Olive place="tl" angle={22} seed={7} />
+    <Olive place="br" line angle={200} seed={3} size={260} />
+    <div class="container inner">
+      <div class="titled titled--center">
+        <p class="script" data-script aria-hidden="true">Choose your home</p>
+        <h1 class="title" data-split>Homes with room to settle in</h1>
+      </div>
+      <p class="lead" data-reveal>Each home has its own character and neighbourhood. Compare them below, then book on Airbnb or message us with your dates.</p>
+    </div>
+  </section>
+  <section class="section list" aria-label="All stays">
+    <div class="container grid">
+      {properties.map((p) => <StayCard stay={p} headingLevel="h2" />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { position: relative; overflow: clip; padding-top: clamp(8rem, 16vw, 12rem); padding-bottom: 2rem; }
+  .inner { position: relative; display: grid; justify-items: center; text-align: center; gap: 2rem; }
+  .title { font-size: var(--step-4); max-width: 13ch; margin-inline: auto; }
+  .lead { margin-inline: auto; }
+  .list { padding-top: 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 1040px; }
+  .grid > :global(:nth-child(even)) { margin-top: clamp(0rem, 12vw, 10rem); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .grid > :global(:nth-child(even)) { margin-top: 0; } }
+</style>

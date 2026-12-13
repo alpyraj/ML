@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/antonio';
+import '@fontsource-variable/jost';
+import '@fontsource-variable/jost/wght-italic.css';
+import '@fontsource/ms-madi';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Analytics from '../components/Analytics.astro';
+import { organization } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Home opens on a full-screen photo, so the header behaves differently there. */
+  home?: boolean;
+  /** Social preview image, a path under /public (1200 x 630 JPEG). */
+  image?: string;
+  imageAlt?: string;
+  /** Extra schema.org objects for this page; the organisation is always included. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const {
+  title,
+  description,
+  home = false,
+  image = '/og/home.jpg',
+  imageAlt = "Cassia's living room at Marvelous Living, Bengaluru",
+  schema = [],
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const jsonLd = { '@context': 'https://schema.org', '@graph': [organization, ...schema] };
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#FAF1E4" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:site_name" content="Marvelous Living" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Custom favicon set: upload the files to /favicon/ on the server. -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Analytics />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {home && (
+      <script is:inline>
+        // Home always opens at the top: the pinned hero can't be laid out
+        // correctly if the browser restores a mid-page scroll position.
+        // A section link such as /#faq is held back until the motion has been
+        // laid out at the top, then the page glides there (see motion.ts).
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash.length > 1) {
+          window.__mlHash = location.hash;
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        window.scrollTo(0, 0);
+      </script>
+    )}
+  </head>
+  <body data-home={home ? 'true' : undefined}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header home={home} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
