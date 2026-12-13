@@ -207,7 +207,7 @@ const links = [
   const label = document.querySelector<HTMLElement>('[data-menu-label]');
 
   if (header) {
-    // On home, the background fades in half a second after the fully open photo starts
+    // On home, the background fades in a quarter second after the fully open photo starts
     // to scroll away. Without the hero animation (reduced motion), it appears once
     // the hero has scrolled past.
     let timer = 0;
@@ -223,7 +223,7 @@ const links = [
           timer = window.setTimeout(() => {
             timer = 0;
             if (header.dataset.heroReleased === 'true') header.classList.add('has-bg');
-          }, 500);
+          }, 250);
         }
         return;
       }
