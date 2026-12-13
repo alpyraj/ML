@@ -108,6 +108,12 @@ function hero() {
     const cy = cy0 + (h / 2 - cy0) * p;
     media.style.clipPath = `circle(${r}px at ${w / 2}px ${cy}px)`;
     checkLogo(r, cy, w);
+    // Tell the header once the circle has fully opened, so its background can show.
+    const open = p >= 0.98 ? 'true' : 'false';
+    if (header && header.dataset.heroOpen !== open) {
+      header.dataset.heroOpen = open;
+      window.dispatchEvent(new Event('site:hero'));
+    }
   };
   draw();
   window.addEventListener('resize', draw);
