@@ -87,12 +87,12 @@ const links = [
     box-shadow: 0 1px 0 var(--line);
     opacity: 0;
     transform: translateY(-100%);
-    transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+    transition: opacity 1.2s var(--ease-out), transform 1.4s var(--ease-out);
   }
   .site-header.has-bg .bar::before { opacity: 1; transform: none; }
   .site-header.has-bg .bar { padding-block: 0.6rem; }
   .site-header.menu-open .bar::before { opacity: 0; }
-  .bar { transition: padding 0.4s var(--ease-out); }
+  .bar { transition: padding 1.2s var(--ease-out); }
 
   /* Floating pills: they sit over every ground, so they carry their own colour. */
   .pill {
@@ -124,10 +124,10 @@ const links = [
   .site-header.menu-open .pill { background: var(--ink-on-dark); color: var(--ink); }
 
   .logo { display: inline-grid; align-items: center; min-height: 44px; transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
-  .logo img { grid-area: 1 / 1; height: 64px; width: auto; transition: opacity 0.4s var(--ease-out), height 0.4s var(--ease-out); }
+  .logo img { grid-area: 1 / 1; height: 64px; width: auto; transition: opacity 1s var(--ease-out), height 1.2s var(--ease-out); }
   .site-header.has-bg .logo img { height: 52px; }
   .logo-light { opacity: 0; }
-  /* Over the home photo the logo turns light; the header background stays off until the circle has fully opened. */
+  /* Over the home photo the logo turns light; the header background fades in a second after the open photo starts to scroll. */
   .site-header.on-photo:not(.has-bg) .logo-dark { opacity: 0; }
   .site-header.on-photo:not(.has-bg) .logo-light { opacity: 1; filter: drop-shadow(0 1px 10px rgba(42, 27, 18, 0.55)); }
   .site-header.menu-open .logo-dark { opacity: 0; }
@@ -207,13 +207,27 @@ const links = [
   const label = document.querySelector<HTMLElement>('[data-menu-label]');
 
   if (header) {
+    // On home, the background fades in 1 second after the fully open photo starts
+    // to scroll away. Without the hero animation (reduced motion), it appears once
+    // the hero has scrolled past.
+    let timer = 0;
     const update = () => {
-      // On home the background appears once the hero circle has fully opened
-      // (or the hero has scrolled past, e.g. with reduced motion).
       const hero = document.querySelector<HTMLElement>('[data-hero]');
-      const past = hero
-        ? header.dataset.heroOpen === 'true' || hero.getBoundingClientRect().bottom <= header.offsetHeight
-        : window.scrollY > 40;
+      const released = header.dataset.heroReleased;
+      if (hero && released !== undefined) {
+        if (released !== 'true') {
+          clearTimeout(timer);
+          timer = 0;
+          header.classList.remove('has-bg');
+        } else if (!header.classList.contains('has-bg') && !timer) {
+          timer = window.setTimeout(() => {
+            timer = 0;
+            if (header.dataset.heroReleased === 'true') header.classList.add('has-bg');
+          }, 1000);
+        }
+        return;
+      }
+      const past = hero ? hero.getBoundingClientRect().bottom <= header.offsetHeight : window.scrollY > 40;
       header.classList.toggle('has-bg', past);
     };
     update();

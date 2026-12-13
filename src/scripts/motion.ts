@@ -90,6 +90,12 @@ function hero() {
   const header = document.querySelector<HTMLElement>('[data-header]');
   const logo = header?.querySelector<HTMLElement>('[data-logo]');
   const state = { p: 0 };
+  const heroState = (released: boolean) => {
+    if (!header) return;
+    header.dataset.heroReleased = String(released);
+    window.dispatchEvent(new Event('site:hero'));
+  };
+  if (header) header.dataset.heroReleased = 'false';
   // The logo switches to its light version while the photo sits behind it.
   const checkLogo = (r: number, cy: number, w: number) => {
     if (!header || !logo) return;
@@ -108,12 +114,7 @@ function hero() {
     const cy = cy0 + (h / 2 - cy0) * p;
     media.style.clipPath = `circle(${r}px at ${w / 2}px ${cy}px)`;
     checkLogo(r, cy, w);
-    // Tell the header once the circle has fully opened, so its background can show.
-    const open = p >= 0.98 ? 'true' : 'false';
-    if (header && header.dataset.heroOpen !== open) {
-      header.dataset.heroOpen = open;
-      window.dispatchEvent(new Event('site:hero'));
-    }
+
   };
   draw();
   window.addEventListener('resize', draw);
@@ -128,7 +129,13 @@ function hero() {
     .from('[data-hero-fade]', { y: 20, autoAlpha: 0, duration: 1, stagger: 0.1 }, 1.1);
 
   gsap.timeline({
-    scrollTrigger: { trigger: heroEl, start: 'top top', end: '+=100%', pin: stage, scrub: 0.5, anticipatePin: 1 },
+    scrollTrigger: {
+      trigger: heroEl, start: 'top top', end: '+=100%', pin: stage, scrub: 0.5, anticipatePin: 1,
+      // Tell the header when the open photo starts to scroll away (and when it comes back),
+      // so its background can follow.
+      onLeave: () => heroState(true),
+      onEnterBack: () => heroState(false),
+    },
   })
     // The circle opens from the first bit of scroll and reveals the whole photo,
     // then holds full screen for a moment before the page moves on.
