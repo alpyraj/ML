@@ -57,7 +57,7 @@ const photos = {
 };
 
 const aurelia = {
-  tv: img('aurelia-tv-unit.webp', 'Wall-mounted TV on a wood panel with a shelf of books, a woven lamp and plants', 733, 1100),
+  tv: img('aurelia-tv-unit.webp', 'Aurelia living room: a wall-mounted TV on a light wood panel, a glowing woven lamp, a shelf of books and trailing plants', 733, 1100),
   bedroom: img('aurelia-bedroom.webp', 'Double bed with a wooden headboard, olive cushions and maroon curtains', 830, 1100),
   wardrobe: img('aurelia-wardrobe.webp', 'Two-door wooden wardrobe with a full-length mirror on the side', 619, 1100),
   kitchen: img('aurelia-kitchen.webp', 'Kitchen counter with a two-burner gas stove and an electric cooker', 944, 1100),
@@ -137,8 +137,8 @@ export const properties: Property[] = [
       'Aurelia is in BTM Layout 2nd Stage, about 400 m from BTM Metro, with cafés and restaurants nearby and Vega City Mall a few minutes away. It suits business travellers, visiting academics and families in town for treatment at Jayadeva Hospital.',
       'The apartment sleeps two, with a queen bed in the bedroom, a sofa in the living room, a full kitchen and one bathroom. The whole space is yours for the length of your stay. Parking is on the street only; there is no parking inside the property.',
     ],
-    hero: aurelia.lounge,
-    gallery: [aurelia.lounge, aurelia.tv, aurelia.bedroom, aurelia.wardrobe, aurelia.kitchen, aurelia.oven, aurelia.water, aurelia.fridge, aurelia.basin, aurelia.bathroom, aurelia.lamp],
+    hero: aurelia.tv,
+    gallery: [aurelia.tv, aurelia.lounge, aurelia.bedroom, aurelia.wardrobe, aurelia.kitchen, aurelia.oven, aurelia.water, aurelia.fridge, aurelia.basin, aurelia.bathroom, aurelia.lamp],
     amenities: coreAmenities.map((a) =>
       a.title === 'Free car parking'
         ? { title: 'On-street parking', text: 'Parking is on the street outside. There is no parking inside the property.' }
