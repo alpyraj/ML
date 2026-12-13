@@ -14,7 +14,7 @@ const marquee = ['Serviced apartments', 'Fast WiFi', 'Full kitchens', 'A real ho
 const pillarScripts = ['Private', 'Productive', 'Home-cooked'];
 const pillarPhotos = [
   { a: '/images/livingroom.webp', b: '/images/aurelia-bedroom.webp', caption: 'all yours' },
-  { a: '/images/aurelia-tv-unit.webp', b: '/images/dining.webp', caption: 'work & rest' },
+  { a: '/images/workspace-desk.webp', b: '/images/dining.webp', caption: 'work & rest', pos: '50% 62%' },
   { a: '/images/aurelia-oven.webp', b: '/images/kitchen2.webp', caption: 'cook & eat' },
 ];
 ---
@@ -110,7 +110,7 @@ const pillarPhotos = [
               <figcaption aria-hidden="true">&nbsp;</figcaption>
             </figure>
             <figure class="print" style="--tilt: 4deg; --ratio: 1" data-print>
-              <img src={pillarPhotos[i].a} alt="" loading="lazy" width="720" height="720" />
+              <img src={pillarPhotos[i].a} alt="" loading="lazy" width="720" height="720" style={pillarPhotos[i].pos ? `object-position: ${pillarPhotos[i].pos}` : undefined} />
               <figcaption>{pillarPhotos[i].caption}</figcaption>
             </figure>
           </div>
