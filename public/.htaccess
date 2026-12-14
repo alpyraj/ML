@@ -5,4 +5,5 @@ ErrorDocument 404 /404.html
 
 # Serve /stays/cassia as /stays/cassia/ (folder pages end in a slash).
 DirectorySlash On
-DirectoryIndex index.html
+# index.php keeps PHP pages such as /checkin-register/ working.
+DirectoryIndex index.html index.php
